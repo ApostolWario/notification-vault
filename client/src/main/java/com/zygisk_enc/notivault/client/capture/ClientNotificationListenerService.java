@@ -37,6 +37,8 @@ import java.util.concurrent.Executors;
 public class ClientNotificationListenerService extends NotificationListenerService {
 
     private static final String[] EXCLUDED_PACKAGES = {
+            "com.cuaima.client",
+            "com.cuaima.server",
             "com.zygisk_enc.notivault.client",
             "com.zygisk_enc.notivault",
             "android"

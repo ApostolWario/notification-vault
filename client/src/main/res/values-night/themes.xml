@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme. -->
+    <style name="Theme.NotiVault" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Default Dark Glass Fallbacks -->
+        <item name="glassHighlightTop">@color/glass_highlight_dark</item>
+        <item name="glassInnerShadow">@color/glass_inner_shadow_dark</item>
+        <item name="glassRipple">@color/glass_ripple_dark</item>
+        <item name="glassScrim">@color/glass_scrim_dark</item>
+        <item name="glassBackdropBase">@color/grey_dark_glass_backdrop_base</item>
+        <item name="glassBackdropGlowTop">@color/grey_dark_glass_backdrop_top</item>
+        <item name="glassBackdropGlowMid">@color/grey_dark_glass_backdrop_mid</item>
+        <item name="glassBackdropGlowBottom">@color/grey_dark_glass_backdrop_bottom</item>
+        <item name="glassOrbPrimary">@color/grey_dark_glass_orb_primary</item>
+        <item name="glassOrbSecondary">@color/grey_dark_glass_orb_secondary</item>
+        <item name="glassSurfaceLow">@color/grey_dark_glass_surface_low</item>
+        <item name="glassSurface">@color/grey_dark_glass_surface</item>
+        <item name="glassSurfaceHigh">@color/grey_dark_glass_surface_high</item>
+        <item name="glassSurfaceElevated">@color/grey_dark_glass_surface_elevated</item>
+        <item name="glassSurfaceTonal">@color/grey_dark_glass_surface_tonal</item>
+        <item name="glassNavDock">@color/grey_dark_glass_nav_dock</item>
+        <item name="glassStroke">@color/grey_dark_glass_stroke</item>
+        <item name="glassStrokeStrong">@color/grey_dark_glass_stroke_strong</item>
+        <item name="glassStrokeTonal">@color/grey_dark_glass_stroke_tonal</item>
+        <item name="glassPillFill">@color/grey_dark_glass_pill_fill</item>
+        <item name="glassInputFill">@color/grey_dark_glass_input_fill</item>
+    </style>
+
+    <!-- Purple Theme -->
+    <style name="Theme.NotiVault.Purple" parent="Theme.NotiVault">
+        <item name="colorPrimary">@color/purple_dark_primary</item>
+        <item name="colorOnPrimary">@color/purple_dark_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/purple_dark_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/purple_dark_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/purple_dark_secondary</item>
+        <item name="colorOnSecondary">@color/purple_dark_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/purple_dark_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/purple_dark_onSecondaryContainer</item>
+        <item name="android:colorBackground">@color/purple_dark_background</item>
+        <item name="colorOnBackground">@color/purple_dark_onBackground</item>
+        <item name="colorSurface">@color/purple_dark_surface</item>
+        <item name="colorOnSurface">@color/purple_dark_onSurface</item>
+        <item name="colorSurfaceVariant">@color/purple_dark_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/purple_dark_onSurfaceVariant</item>
+        <item name="colorOutline">@color/purple_dark_outline</item>
+        <item name="colorOutlineVariant">@color/purple_dark_outlineVariant</item>
+        <item name="colorSurfaceContainerLow">#242229</item>
+        <item name="colorSurfaceContainer">#2B2930</item>
+        <item name="colorSurfaceContainerHigh">@color/purple_dark_surfaceContainerHigh</item>
+        <item name="glassBackdropBase">@color/purple_dark_glass_backdrop_base</item>
+        <item name="glassBackdropGlowTop">@color/purple_dark_glass_backdrop_top</item>
+        <item name="glassBackdropGlowMid">@color/purple_dark_glass_backdrop_mid</item>
+        <item name="glassBackdropGlowBottom">@color/purple_dark_glass_backdrop_bottom</item>
+        <item name="glassOrbPrimary">@color/purple_dark_glass_orb_primary</item>
+        <item name="glassOrbSecondary">@color/purple_dark_glass_orb_secondary</item>
+        <item name="glassSurfaceLow">@color/purple_dark_glass_surface_low</item>
+        <item name="glassSurface">@color/purple_dark_glass_surface</item>
+        <item name="glassSurfaceHigh">@color/purple_dark_glass_surface_high</item>
+        <item name="glassSurfaceElevated">@color/purple_dark_glass_surface_elevated</item>
+        <item name="glassSurfaceTonal">@color/purple_dark_glass_surface_tonal</item>
+        <item name="glassNavDock">@color/purple_dark_glass_nav_dock</item>
+        <item name="glassStroke">@color/purple_dark_glass_stroke</item>
+        <item name="glassStrokeStrong">@color/purple_dark_glass_stroke_strong</item>
+        <item name="glassStrokeTonal">@color/purple_dark_glass_stroke_tonal</item>
+        <item name="glassPillFill">@color/purple_dark_glass_pill_fill</item>
+        <item name="glassInputFill">@color/purple_dark_glass_input_fill</item>
+    </style>
+
+    <!-- Blue Theme -->
+    <style name="Theme.NotiVault.Blue" parent="Theme.NotiVault">
+        <item name="colorPrimary">@color/blue_dark_primary</item>
+        <item name="colorOnPrimary">@color/blue_dark_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/blue_dark_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/blue_dark_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/blue_dark_secondary</item>
+        <item name="colorOnSecondary">@color/blue_dark_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/blue_dark_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/blue_dark_onSecondaryContainer</item>
+        <item name="android:colorBackground">@color/blue_dark_background</item>
+        <item name="colorOnBackground">@color/blue_dark_onBackground</item>
+        <item name="colorSurface">@color/blue_dark_surface</item>
+        <item name="colorOnSurface">@color/blue_dark_onSurface</item>
+        <item name="colorSurfaceVariant">@color/blue_dark_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/blue_dark_onSurfaceVariant</item>
+        <item name="colorOutline">@color/blue_dark_outline</item>
+        <item name="colorOutlineVariant">@color/blue_dark_outlineVariant</item>
+        <item name="colorSurfaceContainerLow">#1F2124</item>
+        <item name="colorSurfaceContainer">#25272A</item>
+        <item name="colorSurfaceContainerHigh">@color/blue_dark_surfaceContainerHigh</item>
+        <item name="glassBackdropBase">@color/blue_dark_glass_backdrop_base</item>
+        <item name="glassBackdropGlowTop">@color/blue_dark_glass_backdrop_top</item>
+        <item name="glassBackdropGlowMid">@color/blue_dark_glass_backdrop_mid</item>
+        <item name="glassBackdropGlowBottom">@color/blue_dark_glass_backdrop_bottom</item>
+        <item name="glassOrbPrimary">@color/blue_dark_glass_orb_primary</item>
+        <item name="glassOrbSecondary">@color/blue_dark_glass_orb_secondary</item>
+        <item name="glassSurfaceLow">@color/blue_dark_glass_surface_low</item>
+        <item name="glassSurface">@color/blue_dark_glass_surface</item>
+        <item name="glassSurfaceHigh">@color/blue_dark_glass_surface_high</item>
+        <item name="glassSurfaceElevated">@color/blue_dark_glass_surface_elevated</item>
+        <item name="glassSurfaceTonal">@color/blue_dark_glass_surface_tonal</item>
+        <item name="glassNavDock">@color/blue_dark_glass_nav_dock</item>
+        <item name="glassStroke">@color/blue_dark_glass_stroke</item>
+        <item name="glassStrokeStrong">@color/blue_dark_glass_stroke_strong</item>
+        <item name="glassStrokeTonal">@color/blue_dark_glass_stroke_tonal</item>
+        <item name="glassPillFill">@color/blue_dark_glass_pill_fill</item>
+        <item name="glassInputFill">@color/blue_dark_glass_input_fill</item>
+    </style>
+
+    <!-- Green Theme -->
+    <style name="Theme.NotiVault.Green" parent="Theme.NotiVault">
+        <item name="colorPrimary">@color/green_dark_primary</item>
+        <item name="colorOnPrimary">@color/green_dark_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/green_dark_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/green_dark_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/green_dark_secondary</item>
+        <item name="colorOnSecondary">@color/green_dark_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/green_dark_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/green_dark_onSecondaryContainer</item>
+        <item name="android:colorBackground">@color/green_dark_background</item>
+        <item name="colorOnBackground">@color/green_dark_onBackground</item>
+        <item name="colorSurface">@color/green_dark_surface</item>
+        <item name="colorOnSurface">@color/green_dark_onSurface</item>
+        <item name="colorSurfaceVariant">@color/green_dark_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/green_dark_onSurfaceVariant</item>
+        <item name="colorOutline">@color/green_dark_outline</item>
+        <item name="colorOutlineVariant">@color/green_dark_outlineVariant</item>
+        <item name="colorSurfaceContainerLow">#1E211E</item>
+        <item name="colorSurfaceContainer">#242624</item>
+        <item name="colorSurfaceContainerHigh">@color/green_dark_surfaceContainerHigh</item>
+        <item name="glassBackdropBase">@color/green_dark_glass_backdrop_base</item>
+        <item name="glassBackdropGlowTop">@color/green_dark_glass_backdrop_top</item>
+        <item name="glassBackdropGlowMid">@color/green_dark_glass_backdrop_mid</item>
+        <item name="glassBackdropGlowBottom">@color/green_dark_glass_backdrop_bottom</item>
+        <item name="glassOrbPrimary">@color/green_dark_glass_orb_primary</item>
+        <item name="glassOrbSecondary">@color/green_dark_glass_orb_secondary</item>
+        <item name="glassSurfaceLow">@color/green_dark_glass_surface_low</item>
+        <item name="glassSurface">@color/green_dark_glass_surface</item>
+        <item name="glassSurfaceHigh">@color/green_dark_glass_surface_high</item>
+        <item name="glassSurfaceElevated">@color/green_dark_glass_surface_elevated</item>
+        <item name="glassSurfaceTonal">@color/green_dark_glass_surface_tonal</item>
+        <item name="glassNavDock">@color/green_dark_glass_nav_dock</item>
+        <item name="glassStroke">@color/green_dark_glass_stroke</item>
+        <item name="glassStrokeStrong">@color/green_dark_glass_stroke_strong</item>
+        <item name="glassStrokeTonal">@color/green_dark_glass_stroke_tonal</item>
+        <item name="glassPillFill">@color/green_dark_glass_pill_fill</item>
+        <item name="glassInputFill">@color/green_dark_glass_input_fill</item>
+    </style>
+
+    <!-- Orange Theme -->
+    <style name="Theme.NotiVault.Orange" parent="Theme.NotiVault">
+        <item name="colorPrimary">@color/orange_dark_primary</item>
+        <item name="colorOnPrimary">@color/orange_dark_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/orange_dark_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/orange_dark_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/orange_dark_secondary</item>
+        <item name="colorOnSecondary">@color/orange_dark_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/orange_dark_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/orange_dark_onSecondaryContainer</item>
+        <item name="android:colorBackground">@color/orange_dark_background</item>
+        <item name="colorOnBackground">@color/orange_dark_onBackground</item>
+        <item name="colorSurface">@color/orange_dark_surface</item>
+        <item name="colorOnSurface">@color/orange_dark_onSurface</item>
+        <item name="colorSurfaceVariant">@color/orange_dark_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/orange_dark_onSurfaceVariant</item>
+        <item name="colorOutline">@color/orange_dark_outline</item>
+        <item name="colorOutlineVariant">@color/orange_dark_outlineVariant</item>
+        <item name="colorSurfaceContainerLow">#271E1C</item>
+        <item name="colorSurfaceContainer">#2D2422</item>
+        <item name="colorSurfaceContainerHigh">@color/orange_dark_surfaceContainerHigh</item>
+        <item name="glassBackdropBase">@color/orange_dark_glass_backdrop_base</item>
+        <item name="glassBackdropGlowTop">@color/orange_dark_glass_backdrop_top</item>
+        <item name="glassBackdropGlowMid">@color/orange_dark_glass_backdrop_mid</item>
+        <item name="glassBackdropGlowBottom">@color/orange_dark_glass_backdrop_bottom</item>
+        <item name="glassOrbPrimary">@color/orange_dark_glass_orb_primary</item>
+        <item name="glassOrbSecondary">@color/orange_dark_glass_orb_secondary</item>
+        <item name="glassSurfaceLow">@color/orange_dark_glass_surface_low</item>
+        <item name="glassSurface">@color/orange_dark_glass_surface</item>
+        <item name="glassSurfaceHigh">@color/orange_dark_glass_surface_high</item>
+        <item name="glassSurfaceElevated">@color/orange_dark_glass_surface_elevated</item>
+        <item name="glassSurfaceTonal">@color/orange_dark_glass_surface_tonal</item>
+        <item name="glassNavDock">@color/orange_dark_glass_nav_dock</item>
+        <item name="glassStroke">@color/orange_dark_glass_stroke</item>
+        <item name="glassStrokeStrong">@color/orange_dark_glass_stroke_strong</item>
+        <item name="glassStrokeTonal">@color/orange_dark_glass_stroke_tonal</item>
+        <item name="glassPillFill">@color/orange_dark_glass_pill_fill</item>
+        <item name="glassInputFill">@color/orange_dark_glass_input_fill</item>
+    </style>
+
+    <!-- Pitch Black AMOLED Theme (100% Pure Black #000000, Zero Tint) -->
+    <style name="Theme.NotiVault.Black" parent="Theme.NotiVault">
+        <item name="colorPrimary">@color/black_dark_primary</item>
+        <item name="colorOnPrimary">@color/black_dark_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/black_dark_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/black_dark_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/black_dark_secondary</item>
+        <item name="colorOnSecondary">@color/black_dark_onPrimary</item>
+        <item name="colorSecondaryContainer">@color/black_dark_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/black_dark_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/black_dark_tertiary</item>
+        <item name="colorTertiaryContainer">@color/black_dark_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/black_dark_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/black_dark_background</item>
+        <item name="colorOnBackground">#FFFFFF</item>
+        <item name="colorSurface">@color/black_dark_surface</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="colorSurfaceVariant">@color/black_dark_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">#CCCCCC</item>
+        <item name="colorOutline">@color/black_dark_outline</item>
+        <item name="colorOutlineVariant">@color/black_dark_outlineVariant</item>
+        <item name="colorSurfaceContainerLow">@color/black_dark_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/black_dark_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/black_dark_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/black_dark_surfaceContainerHighest</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="glassHighlightTop">@color/glass_highlight_black</item>
+        <item name="glassBackdropBase">@color/black_glass_backdrop_base</item>
+        <item name="glassBackdropGlowTop">@color/black_glass_backdrop_top</item>
+        <item name="glassBackdropGlowMid">@color/black_glass_backdrop_mid</item>
+        <item name="glassBackdropGlowBottom">@color/black_glass_backdrop_bottom</item>
+        <item name="glassOrbPrimary">@color/black_glass_orb_primary</item>
+        <item name="glassOrbSecondary">@color/black_glass_orb_secondary</item>
+        <item name="glassSurfaceLow">@color/black_glass_surface_low</item>
+        <item name="glassSurface">@color/black_glass_surface</item>
+        <item name="glassSurfaceHigh">@color/black_glass_surface_high</item>
+        <item name="glassSurfaceElevated">@color/black_glass_surface_elevated</item>
+        <item name="glassSurfaceTonal">@color/black_glass_surface_tonal</item>
+        <item name="glassNavDock">@color/black_glass_nav_dock</item>
+        <item name="glassStroke">@color/black_glass_stroke</item>
+        <item name="glassStrokeStrong">@color/black_glass_stroke_strong</item>
+        <item name="glassStrokeTonal">@color/black_glass_stroke_tonal</item>
+        <item name="glassPillFill">@color/black_glass_pill_fill</item>
+        <item name="glassInputFill">@color/black_glass_input_fill</item>
+    </style>
+
+    <!-- Grey Theme (Pure Slate & Neutral Dark Charcoal, Zero Brown Tint) -->
+    <style name="Theme.NotiVault.Grey" parent="Theme.NotiVault">
+        <item name="colorPrimary">@color/grey_dark_primary</item>
+        <item name="colorOnPrimary">@color/grey_dark_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/grey_dark_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/grey_dark_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/grey_dark_secondary</item>
+        <item name="colorOnSecondary">@color/grey_dark_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/grey_dark_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/grey_dark_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/grey_dark_tertiary</item>
+        <item name="colorTertiaryContainer">@color/grey_dark_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/grey_dark_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/grey_dark_background</item>
+        <item name="colorOnBackground">@color/grey_dark_onBackground</item>
+        <item name="colorSurface">@color/grey_dark_surface</item>
+        <item name="colorOnSurface">@color/grey_dark_onSurface</item>
+        <item name="colorSurfaceVariant">@color/grey_dark_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/grey_dark_onSurfaceVariant</item>
+        <item name="colorOutline">@color/grey_dark_outline</item>
+        <item name="colorOutlineVariant">@color/grey_dark_outlineVariant</item>
+        <item name="colorSurfaceContainerLow">@color/grey_dark_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/grey_dark_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/grey_dark_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/grey_dark_surfaceContainerHighest</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="glassBackdropBase">@color/grey_dark_glass_backdrop_base</item>
+        <item name="glassBackdropGlowTop">@color/grey_dark_glass_backdrop_top</item>
+        <item name="glassBackdropGlowMid">@color/grey_dark_glass_backdrop_mid</item>
+        <item name="glassBackdropGlowBottom">@color/grey_dark_glass_backdrop_bottom</item>
+        <item name="glassOrbPrimary">@color/grey_dark_glass_orb_primary</item>
+        <item name="glassOrbSecondary">@color/grey_dark_glass_orb_secondary</item>
+        <item name="glassSurfaceLow">@color/grey_dark_glass_surface_low</item>
+        <item name="glassSurface">@color/grey_dark_glass_surface</item>
+        <item name="glassSurfaceHigh">@color/grey_dark_glass_surface_high</item>
+        <item name="glassSurfaceElevated">@color/grey_dark_glass_surface_elevated</item>
+        <item name="glassSurfaceTonal">@color/grey_dark_glass_surface_tonal</item>
+        <item name="glassNavDock">@color/grey_dark_glass_nav_dock</item>
+        <item name="glassStroke">@color/grey_dark_glass_stroke</item>
+        <item name="glassStrokeStrong">@color/grey_dark_glass_stroke_strong</item>
+        <item name="glassStrokeTonal">@color/grey_dark_glass_stroke_tonal</item>
+        <item name="glassPillFill">@color/grey_dark_glass_pill_fill</item>
+        <item name="glassInputFill">@color/grey_dark_glass_input_fill</item>
+    </style>
+</resources>

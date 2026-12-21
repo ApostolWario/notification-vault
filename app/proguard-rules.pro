@@ -38,3 +38,7 @@
 -keep class com.zygisk_enc.notivault.service.** { *; }
 -keep class com.zygisk_enc.notivault.server.** { *; }
 -keep class com.zygisk_enc.notivault.shared.** { *; }
+
+# ZXing QR Code generator
+-keep class com.google.zxing.** { *; }
+-dontwarn com.google.zxing.**

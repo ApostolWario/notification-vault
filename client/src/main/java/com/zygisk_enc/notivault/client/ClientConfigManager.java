@@ -35,6 +35,8 @@ public final class ClientConfigManager {
     private static final String KEY_LAST_SYNC_MS = "last_sync_ms";
     private static final String KEY_LAST_ERROR = "last_error";
     private static final String KEY_SENT_COUNT = "sent_count";
+    private static final String KEY_THEME_COLOR = "theme_color";
+    private static final String KEY_PITCH_BLACK = "pitch_black";
 
     private final SharedPreferences prefs;
     private final SharedPreferences iconStampPrefs;
@@ -215,5 +217,22 @@ public final class ClientConfigManager {
         if (!stamp.isEmpty()) {
             iconStampPrefs.edit().putString(cacheKey, stamp).apply();
         }
+    }
+
+    @NonNull
+    public String getThemeColor() {
+        return prefs.getString(KEY_THEME_COLOR, "grey");
+    }
+
+    public void setThemeColor(@NonNull String color) {
+        prefs.edit().putString(KEY_THEME_COLOR, color).apply();
+    }
+
+    public boolean isPitchBlack() {
+        return prefs.getBoolean(KEY_PITCH_BLACK, false);
+    }
+
+    public void setPitchBlack(boolean enabled) {
+        prefs.edit().putBoolean(KEY_PITCH_BLACK, enabled).apply();
     }
 }

@@ -71,16 +71,16 @@ jobs:
         run: |
           mkdir -p dist-apks
           if [ "${{ steps.keystore.outputs.signed }}" = "true" ]; then
-            cp app/build/outputs/apk/release/app-release.apk dist-apks/NotiVault-Server-release.apk
-            cp client/build/outputs/apk/release/client-release.apk dist-apks/NotiVault-Client-release.apk
+            cp app/build/outputs/apk/release/app-release.apk dist-apks/Cuaima-Server-release.apk
+            cp client/build/outputs/apk/release/client-release.apk dist-apks/Cuaima-Client-release.apk
             APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
             if [ -n "$APKSIGNER" ]; then
-              "$APKSIGNER" verify --print-certs dist-apks/NotiVault-Server-release.apk
-              "$APKSIGNER" verify --print-certs dist-apks/NotiVault-Client-release.apk
+              "$APKSIGNER" verify --print-certs dist-apks/Cuaima-Server-release.apk
+              "$APKSIGNER" verify --print-certs dist-apks/Cuaima-Client-release.apk
             fi
           else
-            cp app/build/outputs/apk/debug/app-debug.apk dist-apks/NotiVault-Server-debug.apk
-            cp client/build/outputs/apk/debug/client-debug.apk dist-apks/NotiVault-Client-debug.apk
+            cp app/build/outputs/apk/debug/app-debug.apk dist-apks/Cuaima-Server-debug.apk
+            cp client/build/outputs/apk/debug/client-debug.apk dist-apks/Cuaima-Client-debug.apk
           fi
           ls -lh dist-apks/
 
@@ -91,7 +91,7 @@ jobs:
       - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: notivault-client-server-apks
+          name: cuaima-client-server-apks
           path: dist-apks/*.apk
 
       - name: Publish GitHub Release
@@ -104,12 +104,12 @@ jobs:
             if [[ "${{ github.ref }}" == refs/tags/* ]]; then
               TAG="${GITHUB_REF#refs/tags/}"
             else
-              TAG="v3.2.0-signed-${{ github.run_number }}"
+              TAG="v3.2.0-cuaima-${{ github.run_number }}"
             fi
           fi
           gh release create "$TAG" \
             dist-apks/*.apk \
-            --title "NotiVault Client & Server ($TAG)" \
+            --title "Cuaima Client & Server ($TAG)" \
             --notes "Compilación firmada con certificado privado compartido (RSA 4096 / v1+v2+v3):
-          - **NotiVault-Server**: App Servidor con la interfaz completa, receptor cifrado E2E (AES-256-GCM) por LAN (mDNS) y Tailnet, y evaluación de reglas.
-          - **NotiVault-Client**: App Cliente de captura (notificaciones, imágenes, iconos y toasts) con cola offline y conmutación automática LAN → Tailnet."
+          - **Cuaima-Server** (com.cuaima.server): App Servidor con Glass UI completa, código QR de emparejamiento, receptor cifrado E2E (AES-256-GCM) por LAN (mDNS) y Tailnet, y evaluación de reglas.
+          - **Cuaima-Client** (com.cuaima.client): App Cliente con Glass UI, escáner QR, captura (notificaciones, imágenes, iconos y toasts), cola offline y conmutación automática LAN → Tailnet."

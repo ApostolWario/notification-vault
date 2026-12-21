@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-<string name="app_name">Notification Vault</string>
+<string name="app_name">Cuaima</string>
 <string name="service_label">Notification Vault 알림 리스너 서비스</string>
 <string name="nav_history">로그</string>
 <string name="nav_apps">앱</string>

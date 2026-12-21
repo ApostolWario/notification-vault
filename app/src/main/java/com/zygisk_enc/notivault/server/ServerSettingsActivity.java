@@ -6,8 +6,10 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.text.format.DateUtils;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.core.content.ContextCompat;
@@ -36,7 +38,9 @@ public class ServerSettingsActivity extends BaseActivity {
     private TextView tvLastSyncInfo;
     private TextInputEditText etTailnetOverride;
     private TextInputEditText etServerPort;
+    private ImageView ivPairingQr;
     private TextView tvPairingCode;
+    private String lastRenderedQrCode = "";
 
     private final BroadcastReceiver stateReceiver = new BroadcastReceiver() {
         @Override
@@ -64,6 +68,7 @@ public class ServerSettingsActivity extends BaseActivity {
         tvLastSyncInfo = findViewById(R.id.tv_last_sync_info);
         etTailnetOverride = findViewById(R.id.et_tailnet_override);
         etServerPort = findViewById(R.id.et_server_port);
+        ivPairingQr = findViewById(R.id.iv_pairing_qr);
         tvPairingCode = findViewById(R.id.tv_pairing_code);
 
         MaterialButton btnSaveNetwork = findViewById(R.id.btn_save_network);
@@ -205,6 +210,19 @@ public class ServerSettingsActivity extends BaseActivity {
         }
 
         PairingConfig pairing = configManager.buildCurrentPairingConfig();
-        tvPairingCode.setText(pairing.toPairingCode());
+        String pairingCode = pairing.toPairingCode();
+        tvPairingCode.setText(pairingCode);
+        if (ivPairingQr != null && !pairingCode.equals(lastRenderedQrCode)) {
+            lastRenderedQrCode = pairingCode;
+            int qrPx = Math.round(228 * getResources().getDisplayMetrics().density);
+            com.zygisk_enc.notivault.util.AppExecutor.execute(() -> {
+                Bitmap qr = QrCodeHelper.generateQrBitmap(pairingCode, Math.max(480, qrPx));
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed() && ivPairingQr != null && qr != null) {
+                        ivPairingQr.setImageBitmap(qr);
+                    }
+                });
+            });
+        }
     }
 }

@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 Seed Colors -->
+    
+    <!-- Purple Theme Colors -->
+    <color name="purple_light_primary">#6750A4</color>
+    <color name="purple_light_onPrimary">#FFFFFF</color>
+    <color name="purple_light_primaryContainer">#EADDFF</color>
+    <color name="purple_light_onPrimaryContainer">#21005D</color>
+    <color name="purple_light_secondary">#625B71</color>
+    <color name="purple_light_onSecondary">#FFFFFF</color>
+    <color name="purple_light_secondaryContainer">#E8DEF8</color>
+    <color name="purple_light_onSecondaryContainer">#1D192B</color>
+    <color name="purple_light_background">#FFFBFE</color>
+    <color name="purple_light_onBackground">#1C1B1F</color>
+    <color name="purple_light_surface">#FFFBFE</color>
+    <color name="purple_light_onSurface">#1C1B1F</color>
+    <color name="purple_light_surfaceVariant">#E7E0EC</color>
+    <color name="purple_light_onSurfaceVariant">#49454F</color>
+    <color name="purple_light_outline">#79747E</color>
+    <color name="purple_light_outlineVariant">#CAC4D0</color>
+    <color name="purple_light_surfaceContainerHigh">#ECE6F0</color>
+
+    <color name="purple_dark_primary">#D0BCFF</color>
+    <color name="purple_dark_onPrimary">#381E72</color>
+    <color name="purple_dark_primaryContainer">#4F378B</color>
+    <color name="purple_dark_onPrimaryContainer">#EADDFF</color>
+    <color name="purple_dark_secondary">#CCC2DC</color>
+    <color name="purple_dark_onSecondary">#332D41</color>
+    <color name="purple_dark_secondaryContainer">#4A4458</color>
+    <color name="purple_dark_onSecondaryContainer">#E8DEF8</color>
+    <color name="purple_dark_background">#1C1B1F</color>
+    <color name="purple_dark_onBackground">#E6E1E5</color>
+    <color name="purple_dark_surface">#1C1B1F</color>
+    <color name="purple_dark_onSurface">#E6E1E5</color>
+    <color name="purple_dark_surfaceVariant">#49454F</color>
+    <color name="purple_dark_onSurfaceVariant">#CAC4D0</color>
+    <color name="purple_dark_outline">#938F99</color>
+    <color name="purple_dark_outlineVariant">#49454F</color>
+    <color name="purple_dark_surfaceContainerHigh">#2B2930</color>
+
+    <!-- Blue Theme Colors -->
+    <color name="blue_light_primary">#005FAF</color>
+    <color name="blue_light_onPrimary">#FFFFFF</color>
+    <color name="blue_light_primaryContainer">#D4E3FF</color>
+    <color name="blue_light_onPrimaryContainer">#001C3A</color>
+    <color name="blue_light_secondary">#535F70</color>
+    <color name="blue_light_onSecondary">#FFFFFF</color>
+    <color name="blue_light_secondaryContainer">#D7E3F7</color>
+    <color name="blue_light_onSecondaryContainer">#101C2B</color>
+    <color name="blue_light_background">#FDFDFF</color>
+    <color name="blue_light_onBackground">#1A1C1E</color>
+    <color name="blue_light_surface">#FDFDFF</color>
+    <color name="blue_light_onSurface">#1A1C1E</color>
+    <color name="blue_light_surfaceVariant">#DFE2EB</color>
+    <color name="blue_light_onSurfaceVariant">#43474E</color>
+    <color name="blue_light_outline">#73777F</color>
+    <color name="blue_light_outlineVariant">#C3C6CF</color>
+    <color name="blue_light_surfaceContainerHigh">#E2E2E6</color>
+
+    <color name="blue_dark_primary">#A5C8FF</color>
+    <color name="blue_dark_onPrimary">#00315F</color>
+    <color name="blue_dark_primaryContainer">#004786</color>
+    <color name="blue_dark_onPrimaryContainer">#D4E3FF</color>
+    <color name="blue_dark_secondary">#BBC7DB</color>
+    <color name="blue_dark_onSecondary">#253140</color>
+    <color name="blue_dark_secondaryContainer">#3B4858</color>
+    <color name="blue_dark_onSecondaryContainer">#D7E3F7</color>
+    <color name="blue_dark_background">#1A1C1E</color>
+    <color name="blue_dark_onBackground">#E2E2E6</color>
+    <color name="blue_dark_surface">#1A1C1E</color>
+    <color name="blue_dark_onSurface">#E2E2E6</color>
+    <color name="blue_dark_surfaceVariant">#43474E</color>
+    <color name="blue_dark_onSurfaceVariant">#C3C6CF</color>
+    <color name="blue_dark_outline">#8D9199</color>
+    <color name="blue_dark_outlineVariant">#43474E</color>
+    <color name="blue_dark_surfaceContainerHigh">#25272A</color>
+
+    <!-- Green Theme Colors -->
+    <color name="green_light_primary">#006E3C</color>
+    <color name="green_light_onPrimary">#FFFFFF</color>
+    <color name="green_light_primaryContainer">#95F9B1</color>
+    <color name="green_light_onPrimaryContainer">#00210E</color>
+    <color name="green_light_secondary">#516353</color>
+    <color name="green_light_onSecondary">#FFFFFF</color>
+    <color name="green_light_secondaryContainer">#D4E8D4</color>
+    <color name="green_light_onSecondaryContainer">#0F1F12</color>
+    <color name="green_light_background">#FCFDF7</color>
+    <color name="green_light_onBackground">#1A1C19</color>
+    <color name="green_light_surface">#FCFDF7</color>
+    <color name="green_light_onSurface">#1A1C19</color>
+    <color name="green_light_surfaceVariant">#DEE5DC</color>
+    <color name="green_light_onSurfaceVariant">#424942</color>
+    <color name="green_light_outline">#727972</color>
+    <color name="green_light_outlineVariant">#C2C9C0</color>
+    <color name="green_light_surfaceContainerHigh">#E1E4DE</color>
+
+    <color name="green_dark_primary">#78DC96</color>
+    <color name="green_dark_onPrimary">#00391C</color>
+    <color name="green_dark_primaryContainer">#00522B</color>
+    <color name="green_dark_onPrimaryContainer">#95F9B1</color>
+    <color name="green_dark_secondary">#B8CCB8</color>
+    <color name="green_dark_onSecondary">#233426</color>
+    <color name="green_dark_secondaryContainer">#3A4B3C</color>
+    <color name="green_dark_onSecondaryContainer">#D4E8D4</color>
+    <color name="green_dark_background">#1A1C19</color>
+    <color name="green_dark_onBackground">#E1E4DE</color>
+    <color name="green_dark_surface">#1A1C19</color>
+    <color name="green_dark_onSurface">#E1E4DE</color>
+    <color name="green_dark_surfaceVariant">#424942</color>
+    <color name="green_dark_onSurfaceVariant">#C2C9C0</color>
+    <color name="green_dark_outline">#8C938C</color>
+    <color name="green_dark_outlineVariant">#424942</color>
+    <color name="green_dark_surfaceContainerHigh">#242624</color>
+
+    <!-- Orange Theme Colors -->
+    <color name="orange_light_primary">#A93E00</color>
+    <color name="orange_light_onPrimary">#FFFFFF</color>
+    <color name="orange_light_primaryContainer">#FFDBCE</color>
+    <color name="orange_light_onPrimaryContainer">#370F00</color>
+    <color name="orange_light_secondary">#77574E</color>
+    <color name="orange_light_onSecondary">#FFFFFF</color>
+    <color name="orange_light_secondaryContainer">#FFDAD2</color>
+    <color name="orange_light_onSecondaryContainer">#2C150F</color>
+    <color name="orange_light_background">#FFFBF9</color>
+    <color name="orange_light_onBackground">#201A18</color>
+    <color name="orange_light_surface">#FFFBF9</color>
+    <color name="orange_light_onSurface">#201A18</color>
+    <color name="orange_light_surfaceVariant">#F5DED9</color>
+    <color name="orange_light_onSurfaceVariant">#53433F</color>
+    <color name="orange_light_outline">#85736E</color>
+    <color name="orange_light_outlineVariant">#D8C2BC</color>
+    <color name="orange_light_surfaceContainerHigh">#E6DFDC</color>
+
+    <color name="orange_dark_primary">#FFB596</color>
+    <color name="orange_dark_onPrimary">#5B1D00</color>
+    <color name="orange_dark_primaryContainer">#812D00</color>
+    <color name="orange_dark_onPrimaryContainer">#FFDBCE</color>
+    <color name="orange_dark_secondary">#E6BEB5</color>
+    <color name="orange_dark_onSecondary">#442A22</color>
+    <color name="orange_dark_secondaryContainer">#5D3F37</color>
+    <color name="orange_dark_onSecondaryContainer">#FFDAD2</color>
+    <color name="orange_dark_background">#201A18</color>
+    <color name="orange_dark_onBackground">#EDE0DC</color>
+    <color name="orange_dark_surface">#201A18</color>
+    <color name="orange_dark_onSurface">#EDE0DC</color>
+    <color name="orange_dark_surfaceVariant">#53433F</color>
+    <color name="orange_dark_onSurfaceVariant">#D8C2BC</color>
+    <color name="orange_dark_outline">#A08C87</color>
+    <color name="orange_dark_outlineVariant">#53433F</color>
+    <color name="orange_dark_surfaceContainerHigh">#2D2422</color>
+
+    <!-- Grey Theme Colors (Pure Slate & Neutral Dark Charcoal, Zero Brown Tint) -->
+    <color name="grey_light_primary">#535A62</color>
+    <color name="grey_light_onPrimary">#FFFFFF</color>
+    <color name="grey_light_primaryContainer">#DCE1E7</color>
+    <color name="grey_light_onPrimaryContainer">#11161B</color>
+    <color name="grey_light_secondary">#595F66</color>
+    <color name="grey_light_onSecondary">#FFFFFF</color>
+    <color name="grey_light_secondaryContainer">#DEE3EA</color>
+    <color name="grey_light_onSecondaryContainer">#14191E</color>
+    <color name="grey_light_tertiary">#626870</color>
+    <color name="grey_light_tertiaryContainer">#E4E8EE</color>
+    <color name="grey_light_onTertiaryContainer">#181D22</color>
+    <color name="grey_light_background">#F7F9FA</color>
+    <color name="grey_light_onBackground">#191C1E</color>
+    <color name="grey_light_surface">#F7F9FA</color>
+    <color name="grey_light_onSurface">#191C1E</color>
+    <color name="grey_light_surfaceVariant">#DEE2E6</color>
+    <color name="grey_light_onSurfaceVariant">#41464C</color>
+    <color name="grey_light_outline">#72777E</color>
+    <color name="grey_light_outlineVariant">#C2C7CD</color>
+    <color name="grey_light_surfaceContainerLow">#F2F4F6</color>
+    <color name="grey_light_surfaceContainer">#ECEEF1</color>
+    <color name="grey_light_surfaceContainerHigh">#E6E8EB</color>
+    <color name="grey_light_surfaceContainerHighest">#E0E2E5</color>
+
+    <color name="grey_dark_primary">#D0D6DC</color>
+    <color name="grey_dark_onPrimary">#202428</color>
+    <color name="grey_dark_primaryContainer">#353A41</color>
+    <color name="grey_dark_onPrimaryContainer">#E6EBF0</color>
+    <color name="grey_dark_secondary">#BFC5CC</color>
+    <color name="grey_dark_onSecondary">#25292E</color>
+    <color name="grey_dark_secondaryContainer">#3B4047</color>
+    <color name="grey_dark_onSecondaryContainer">#E2E7ED</color>
+    <color name="grey_dark_tertiary">#ADB4BC</color>
+    <color name="grey_dark_tertiaryContainer">#30353B</color>
+    <color name="grey_dark_onTertiaryContainer">#DDE3EA</color>
+    <color name="grey_dark_background">#121417</color>
+    <color name="grey_dark_onBackground">#E2E5E9</color>
+    <color name="grey_dark_surface">#121417</color>
+    <color name="grey_dark_onSurface">#E2E5E9</color>
+    <color name="grey_dark_surfaceVariant">#2E3339</color>
+    <color name="grey_dark_onSurfaceVariant">#C2C7CE</color>
+    <color name="grey_dark_outline">#8B9199</color>
+    <color name="grey_dark_outlineVariant">#3D434A</color>
+    <color name="grey_dark_surfaceContainerLow">#181B1F</color>
+    <color name="grey_dark_surfaceContainer">#1E2126</color>
+    <color name="grey_dark_surfaceContainerHigh">#25292F</color>
+    <color name="grey_dark_surfaceContainerHighest">#2D3239</color>
+
+    <!-- Pink Logo Color -->
+    <color name="gold_star">#FFB300</color>
+
+    <!-- Pitch Black AMOLED Colors (100% Pure Black #000000, Zero Tint) -->
+    <color name="black_dark_background">#000000</color>
+    <color name="black_dark_surface">#000000</color>
+    <color name="black_dark_surfaceContainerLow">#000000</color>
+    <color name="black_dark_surfaceContainer">#000000</color>
+    <color name="black_dark_surfaceContainerHigh">#0D0D0D</color>
+    <color name="black_dark_surfaceContainerHighest">#151515</color>
+    <color name="black_dark_surfaceVariant">#141414</color>
+    <color name="black_dark_outline">#363636</color>
+    <color name="black_dark_outlineVariant">#202020</color>
+    <color name="black_dark_primary">#F0F0F0</color>
+    <color name="black_dark_onPrimary">#000000</color>
+    <color name="black_dark_primaryContainer">#1E1E1E</color>
+    <color name="black_dark_onPrimaryContainer">#F5F5F5</color>
+    <color name="black_dark_secondary">#D0D0D0</color>
+    <color name="black_dark_secondaryContainer">#1A1A1A</color>
+    <color name="black_dark_onSecondaryContainer">#E5E5E5</color>
+    <color name="black_dark_tertiary">#AAAAAA</color>
+    <color name="black_dark_tertiaryContainer">#1A1A1A</color>
+    <color name="black_dark_onTertiaryContainer">#E0E0E0</color>
+
+    <!-- Widget Modern Glass Colors (Static hex for Launcher RemoteViews compatibility) -->
+    <color name="widget_card_bg">#CC191C22</color>
+    <color name="widget_card_bg_bottom">#DB101216</color>
+    <color name="widget_card_stroke">#33FFFFFF</color>
+    <color name="widget_card_highlight">#26FFFFFF</color>
+    <color name="widget_inner_bg">#1CFFFFFF</color>
+    <color name="widget_inner_stroke">#2EFFFFFF</color>
+    <color name="widget_pill_bg">#24FFFFFF</color>
+    <color name="widget_pill_stroke">#38FFFFFF</color>
+    <color name="widget_text_primary">#FFFFFF</color>
+    <color name="widget_text_secondary">#B3FFFFFF</color>
+    <color name="widget_text_tertiary">#80FFFFFF</color>
+    <color name="bundle_tag_amber">#F59E0B</color>
+
+    <!-- ================================================================ -->
+    <!-- Material 3 Glass UI Tokens                                        -->
+    <!-- ================================================================ -->
+
+    <!-- Shared Glass Highlights, Shadows & Scrims -->
+    <color name="glass_highlight_light">#B8FFFFFF</color>
+    <color name="glass_highlight_dark">#29FFFFFF</color>
+    <color name="glass_highlight_black">#24FFFFFF</color>
+    <color name="glass_inner_shadow_light">#0F000000</color>
+    <color name="glass_inner_shadow_dark">#26000000</color>
+    <color name="glass_scrim_light">#4D10141C</color>
+    <color name="glass_scrim_dark">#88000000</color>
+    <color name="glass_ripple_light">#1A000000</color>
+    <color name="glass_ripple_dark">#22FFFFFF</color>
+
+    <!-- Purple Light Glass -->
+    <color name="purple_light_glass_backdrop_base">#F3EEFA</color>
+    <color name="purple_light_glass_backdrop_top">#E9DDF9</color>
+    <color name="purple_light_glass_backdrop_mid">#F5F0FC</color>
+    <color name="purple_light_glass_backdrop_bottom">#ECE4F7</color>
+    <color name="purple_light_glass_orb_primary">#2E6750A4</color>
+    <color name="purple_light_glass_orb_secondary">#247D5260</color>
+    <color name="purple_light_glass_surface_low">#8CF9F6FD</color>
+    <color name="purple_light_glass_surface">#BAFCFAFF</color>
+    <color name="purple_light_glass_surface_high">#DBFDFCFF</color>
+    <color name="purple_light_glass_surface_elevated">#EDFFFFFF</color>
+    <color name="purple_light_glass_surface_tonal">#BFEADDFF</color>
+    <color name="purple_light_glass_nav_dock">#6BFBF9FF</color>
+    <color name="purple_light_glass_stroke">#2E6750A4</color>
+    <color name="purple_light_glass_stroke_strong">#476750A4</color>
+    <color name="purple_light_glass_stroke_tonal">#616750A4</color>
+    <color name="purple_light_glass_pill_fill">#B8F4EEFC</color>
+    <color name="purple_light_glass_input_fill">#C7FFFFFF</color>
+
+    <!-- Purple Dark Glass -->
+    <color name="purple_dark_glass_backdrop_base">#120F1A</color>
+    <color name="purple_dark_glass_backdrop_top">#1E172C</color>
+    <color name="purple_dark_glass_backdrop_mid">#14111E</color>
+    <color name="purple_dark_glass_backdrop_bottom">#1A1426</color>
+    <color name="purple_dark_glass_orb_primary">#339B7DF2</color>
+    <color name="purple_dark_glass_orb_secondary">#29EFB8C8</color>
+    <color name="purple_dark_glass_surface_low">#73201B2D</color>
+    <color name="purple_dark_glass_surface">#9E262036</color>
+    <color name="purple_dark_glass_surface_high">#BF2E2740</color>
+    <color name="purple_dark_glass_surface_elevated">#E02B243B</color>
+    <color name="purple_dark_glass_surface_tonal">#854F378B</color>
+    <color name="purple_dark_glass_nav_dock">#75221C30</color>
+    <color name="purple_dark_glass_stroke">#26FFFFFF</color>
+    <color name="purple_dark_glass_stroke_strong">#3DFFFFFF</color>
+    <color name="purple_dark_glass_stroke_tonal">#66D0BCFF</color>
+    <color name="purple_dark_glass_pill_fill">#992C263B</color>
+    <color name="purple_dark_glass_input_fill">#A6252034</color>
+
+    <!-- Blue Light Glass -->
+    <color name="blue_light_glass_backdrop_base">#EFF5FC</color>
+    <color name="blue_light_glass_backdrop_top">#DFEBFC</color>
+    <color name="blue_light_glass_backdrop_mid">#F4F8FE</color>
+    <color name="blue_light_glass_backdrop_bottom">#E8F0FB</color>
+    <color name="blue_light_glass_orb_primary">#2B005FAF</color>
+    <color name="blue_light_glass_orb_secondary">#24535F70</color>
+    <color name="blue_light_glass_surface_low">#8CF6F9FE</color>
+    <color name="blue_light_glass_surface">#BAFAFCFF</color>
+    <color name="blue_light_glass_surface_high">#DBFCFDFF</color>
+    <color name="blue_light_glass_surface_elevated">#EDFFFFFF</color>
+    <color name="blue_light_glass_surface_tonal">#BFD4E3FF</color>
+    <color name="blue_light_glass_nav_dock">#6BF7FAFF</color>
+    <color name="blue_light_glass_stroke">#2B005FAF</color>
+    <color name="blue_light_glass_stroke_strong">#45005FAF</color>
+    <color name="blue_light_glass_stroke_tonal">#5E005FAF</color>
+    <color name="blue_light_glass_pill_fill">#B8ECF3FD</color>
+    <color name="blue_light_glass_input_fill">#C7FFFFFF</color>
+
+    <!-- Blue Dark Glass -->
+    <color name="blue_dark_glass_backdrop_base">#0D131C</color>
+    <color name="blue_dark_glass_backdrop_top">#142031</color>
+    <color name="blue_dark_glass_backdrop_mid">#0F1621</color>
+    <color name="blue_dark_glass_backdrop_bottom">#131C2B</color>
+    <color name="blue_dark_glass_orb_primary">#334E92F0</color>
+    <color name="blue_dark_glass_orb_secondary">#2686B0EB</color>
+    <color name="blue_dark_glass_surface_low">#7317202D</color>
+    <color name="blue_dark_glass_surface">#9E1C2636</color>
+    <color name="blue_dark_glass_surface_high">#BF232F42</color>
+    <color name="blue_dark_glass_surface_elevated">#E01E2838</color>
+    <color name="blue_dark_glass_surface_tonal">#85004786</color>
+    <color name="blue_dark_glass_nav_dock">#7518212F</color>
+    <color name="blue_dark_glass_stroke">#26FFFFFF</color>
+    <color name="blue_dark_glass_stroke_strong">#3DFFFFFF</color>
+    <color name="blue_dark_glass_stroke_tonal">#66A5C8FF</color>
+    <color name="blue_dark_glass_pill_fill">#99212D3E</color>
+    <color name="blue_dark_glass_input_fill">#A61C2635</color>
+
+    <!-- Green Light Glass -->
+    <color name="green_light_glass_backdrop_base">#EEF6F0</color>
+    <color name="green_light_glass_backdrop_top">#DDF0E3</color>
+    <color name="green_light_glass_backdrop_mid">#F3FAF5</color>
+    <color name="green_light_glass_backdrop_bottom">#E5F3E9</color>
+    <color name="green_light_glass_orb_primary">#2B006E3C</color>
+    <color name="green_light_glass_orb_secondary">#24516353</color>
+    <color name="green_light_glass_surface_low">#8CF5FBF7</color>
+    <color name="green_light_glass_surface">#BAF9FDFA</color>
+    <color name="green_light_glass_surface_high">#DBFCFEFD</color>
+    <color name="green_light_glass_surface_elevated">#EDFFFFFF</color>
+    <color name="green_light_glass_surface_tonal">#BF95F9B1</color>
+    <color name="green_light_glass_nav_dock">#6BF6FCF8</color>
+    <color name="green_light_glass_stroke">#2B006E3C</color>
+    <color name="green_light_glass_stroke_strong">#45006E3C</color>
+    <color name="green_light_glass_stroke_tonal">#5E006E3C</color>
+    <color name="green_light_glass_pill_fill">#B8E9F5ED</color>
+    <color name="green_light_glass_input_fill">#C7FFFFFF</color>
+
+    <!-- Green Dark Glass -->
+    <color name="green_dark_glass_backdrop_base">#0E1610</color>
+    <color name="green_dark_glass_backdrop_top">#142419</color>
+    <color name="green_dark_glass_backdrop_mid">#101912</color>
+    <color name="green_dark_glass_backdrop_bottom">#131F16</color>
+    <color name="green_dark_glass_orb_primary">#302FAF62</color>
+    <color name="green_dark_glass_orb_secondary">#2478B88C</color>
+    <color name="green_dark_glass_surface_low">#7317231B</color>
+    <color name="green_dark_glass_surface">#9E1C2A21</color>
+    <color name="green_dark_glass_surface_high">#BF233328</color>
+    <color name="green_dark_glass_surface_elevated">#E01F2B23</color>
+    <color name="green_dark_glass_surface_tonal">#8500522B</color>
+    <color name="green_dark_glass_nav_dock">#7518241C</color>
+    <color name="green_dark_glass_stroke">#26FFFFFF</color>
+    <color name="green_dark_glass_stroke_strong">#3DFFFFFF</color>
+    <color name="green_dark_glass_stroke_tonal">#6678DC96</color>
+    <color name="green_dark_glass_pill_fill">#99213026</color>
+    <color name="green_dark_glass_input_fill">#A61C2920</color>
+
+    <!-- Orange Light Glass -->
+    <color name="orange_light_glass_backdrop_base">#FCF2EC</color>
+    <color name="orange_light_glass_backdrop_top">#F9E2D7</color>
+    <color name="orange_light_glass_backdrop_mid">#FEF7F3</color>
+    <color name="orange_light_glass_backdrop_bottom">#F8EAE2</color>
+    <color name="orange_light_glass_orb_primary">#2BA93E00</color>
+    <color name="orange_light_glass_orb_secondary">#2477574E</color>
+    <color name="orange_light_glass_surface_low">#8CFFF9F6</color>
+    <color name="orange_light_glass_surface">#BAFFFCFA</color>
+    <color name="orange_light_glass_surface_high">#DBFFFEFD</color>
+    <color name="orange_light_glass_surface_elevated">#EDFFFFFF</color>
+    <color name="orange_light_glass_surface_tonal">#BFFFDBCE</color>
+    <color name="orange_light_glass_nav_dock">#6BFFFAF8</color>
+    <color name="orange_light_glass_stroke">#2BA93E00</color>
+    <color name="orange_light_glass_stroke_strong">#45A93E00</color>
+    <color name="orange_light_glass_stroke_tonal">#5EA93E00</color>
+    <color name="orange_light_glass_pill_fill">#B8FCEEE7</color>
+    <color name="orange_light_glass_input_fill">#C7FFFFFF</color>
+
+    <!-- Orange Dark Glass -->
+    <color name="orange_dark_glass_backdrop_base">#1A110E</color>
+    <color name="orange_dark_glass_backdrop_top">#291812</color>
+    <color name="orange_dark_glass_backdrop_mid">#1D1410</color>
+    <color name="orange_dark_glass_backdrop_bottom">#231612</color>
+    <color name="orange_dark_glass_orb_primary">#30DF692E</color>
+    <color name="orange_dark_glass_orb_secondary">#24C28473</color>
+    <color name="orange_dark_glass_surface_low">#73271B17</color>
+    <color name="orange_dark_glass_surface">#9E2F201B</color>
+    <color name="orange_dark_glass_surface_high">#BF3A2721</color>
+    <color name="orange_dark_glass_surface_elevated">#E031221D</color>
+    <color name="orange_dark_glass_surface_tonal">#85812D00</color>
+    <color name="orange_dark_glass_nav_dock">#75271B17</color>
+    <color name="orange_dark_glass_stroke">#26FFFFFF</color>
+    <color name="orange_dark_glass_stroke_strong">#3DFFFFFF</color>
+    <color name="orange_dark_glass_stroke_tonal">#66FFB596</color>
+    <color name="orange_dark_glass_pill_fill">#99362520</color>
+    <color name="orange_dark_glass_input_fill">#A62E1F1A</color>
+
+    <!-- Grey Light Glass -->
+    <color name="grey_light_glass_backdrop_base">#EEF2F6</color>
+    <color name="grey_light_glass_backdrop_top">#DFE6EE</color>
+    <color name="grey_light_glass_backdrop_mid">#F4F6F9</color>
+    <color name="grey_light_glass_backdrop_bottom">#E6ECF2</color>
+    <color name="grey_light_glass_orb_primary">#26535A62</color>
+    <color name="grey_light_glass_orb_secondary">#1E626870</color>
+    <color name="grey_light_glass_surface_low">#8CF7F9FB</color>
+    <color name="grey_light_glass_surface">#BAFBFCFE</color>
+    <color name="grey_light_glass_surface_high">#DBFDFEFF</color>
+    <color name="grey_light_glass_surface_elevated">#EDFFFFFF</color>
+    <color name="grey_light_glass_surface_tonal">#BFDCE1E7</color>
+    <color name="grey_light_glass_nav_dock">#6BF7F9FB</color>
+    <color name="grey_light_glass_stroke">#2B535A62</color>
+    <color name="grey_light_glass_stroke_strong">#42535A62</color>
+    <color name="grey_light_glass_stroke_tonal">#59535A62</color>
+    <color name="grey_light_glass_pill_fill">#B8EAEFF5</color>
+    <color name="grey_light_glass_input_fill">#C7FFFFFF</color>
+
+    <!-- Grey Dark Glass -->
+    <color name="grey_dark_glass_backdrop_base">#0E1115</color>
+    <color name="grey_dark_glass_backdrop_top">#181E26</color>
+    <color name="grey_dark_glass_backdrop_mid">#111419</color>
+    <color name="grey_dark_glass_backdrop_bottom">#151A21</color>
+    <color name="grey_dark_glass_orb_primary">#26949EA9</color>
+    <color name="grey_dark_glass_orb_secondary">#1CAAB3BD</color>
+    <color name="grey_dark_glass_surface_low">#73191D23</color>
+    <color name="grey_dark_glass_surface">#9E20252C</color>
+    <color name="grey_dark_glass_surface_high">#BF272D35</color>
+    <color name="grey_dark_glass_surface_elevated">#E022272F</color>
+    <color name="grey_dark_glass_surface_tonal">#85353A41</color>
+    <color name="grey_dark_glass_nav_dock">#751B1F26</color>
+    <color name="grey_dark_glass_stroke">#26FFFFFF</color>
+    <color name="grey_dark_glass_stroke_strong">#3DFFFFFF</color>
+    <color name="grey_dark_glass_stroke_tonal">#5CD0D6DC</color>
+    <color name="grey_dark_glass_pill_fill">#99252B33</color>
+    <color name="grey_dark_glass_input_fill">#A61F242B</color>
+
+    <!-- Pitch Black AMOLED Smoked Obsidian Glass -->
+    <color name="black_glass_backdrop_base">#000000</color>
+    <color name="black_glass_backdrop_top">#09090C</color>
+    <color name="black_glass_backdrop_mid">#000000</color>
+    <color name="black_glass_backdrop_bottom">#000000</color>
+    <color name="black_glass_orb_primary">#16FFFFFF</color>
+    <color name="black_glass_orb_secondary">#0FFFFFFF</color>
+    <color name="black_glass_surface_low">#B809090B</color>
+    <color name="black_glass_surface">#CC101013</color>
+    <color name="black_glass_surface_high">#DE16161A</color>
+    <color name="black_glass_surface_elevated">#ED1A1A1F</color>
+    <color name="black_glass_surface_tonal">#CC212127</color>
+    <color name="black_glass_nav_dock">#88111114</color>
+    <color name="black_glass_stroke">#26FFFFFF</color>
+    <color name="black_glass_stroke_strong">#3BFFFFFF</color>
+    <color name="black_glass_stroke_tonal">#4DF0F0F0</color>
+    <color name="black_glass_pill_fill">#CC17171B</color>
+    <color name="black_glass_input_fill">#CC131317</color>
+</resources>

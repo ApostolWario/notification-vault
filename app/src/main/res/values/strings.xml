@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-<string name="app_name">Notification Vault</string>
+<string name="app_name">Cuaima</string>
 <string name="service_label">Notification Vault Notification Listener</string>
 
     <!-- Navigation -->
@@ -768,13 +768,13 @@
 
     <!-- Server & Pairing -->
     <string name="server_settings_title">Server &amp; Pairing</string>
-    <string name="server_settings_summary">Manage LAN/Tailnet receiver and client pairing code</string>
-    <string name="server_notif_channel_name">Vault Server Status</string>
+    <string name="server_settings_summary">Manage LAN/Tailnet receiver and client pairing QR</string>
+    <string name="server_notif_channel_name">Cuaima Server Status</string>
     <string name="server_notif_channel_desc">Keeps the encrypted LAN/Tailnet notification receiver active</string>
-    <string name="server_notif_title">NotiVault Server Active</string>
+    <string name="server_notif_title">Cuaima Server Active</string>
     <string name="server_status_running">Server Running</string>
     <string name="server_status_stopped">Server Stopped</string>
-    <string name="server_status_hint">Enable to accept notifications from paired Client devices</string>
+    <string name="server_status_hint">Enable to accept notifications from paired Cuaima Client devices</string>
     <string name="server_listening_port_only">Listening on port %1$d</string>
     <string name="server_auto_start_label">Auto-start server on device boot</string>
     <string name="server_network_section">Network &amp; Telemetry</string>
@@ -787,8 +787,9 @@
     <string name="server_port_hint">Listen Port (1024–65535)</string>
     <string name="server_invalid_port">Enter a valid port between 1024 and 65535</string>
     <string name="server_config_saved">Server network settings saved</string>
-    <string name="server_pairing_section">Client Pairing Code (E2E AES-256-GCM)</string>
-    <string name="server_pairing_desc">Copy this code and paste it in the NotiVault Client app to pair securely over LAN and Tailnet.</string>
+    <string name="server_pairing_section">Client QR Pairing (E2E AES-256-GCM)</string>
+    <string name="server_pairing_desc">Scan this QR code from the Cuaima Client app to pair securely over LAN and Tailnet.</string>
+    <string name="server_pairing_qr_desc">Cuaima Server Pairing QR Code</string>
     <string name="server_copy_pairing_code">Copy Pairing Code</string>
     <string name="server_rotate_key">Rotate Key</string>
     <string name="server_rotate_key_title">Rotate Pairing Key?</string>

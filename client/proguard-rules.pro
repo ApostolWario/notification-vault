@@ -14,3 +14,8 @@
 # Capture services, receivers & shared protocol classes
 -keep class com.zygisk_enc.notivault.client.capture.** { *; }
 -keep class com.zygisk_enc.notivault.shared.** { *; }
+
+# ZXing QR scanner reflection classes
+-keep class com.journeyapps.barcodescanner.** { *; }
+-keep class com.google.zxing.** { *; }
+-dontwarn com.google.zxing.**

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-<string name="app_name">Notification Vault</string>
+<string name="app_name">Cuaima</string>
 <string name="service_label">Notification Vault Receptor de notificaciones</string>
 <string name="nav_history">Registros</string>
 <string name="nav_apps">Apps</string>
@@ -718,13 +718,13 @@
 
     <!-- Servidor y Emparejamiento -->
     <string name="server_settings_title">Servidor y emparejamiento</string>
-    <string name="server_settings_summary">Configura el receptor LAN/Tailnet y el código de emparejamiento</string>
-    <string name="server_notif_channel_name">Estado del servidor Vault</string>
+    <string name="server_settings_summary">Configura el receptor LAN/Tailnet y el QR de emparejamiento</string>
+    <string name="server_notif_channel_name">Estado del servidor Cuaima</string>
     <string name="server_notif_channel_desc">Mantiene activo el receptor cifrado de notificaciones por LAN y Tailnet</string>
-    <string name="server_notif_title">Servidor NotiVault activo</string>
+    <string name="server_notif_title">Servidor Cuaima activo</string>
     <string name="server_status_running">Servidor activo</string>
     <string name="server_status_stopped">Servidor detenido</string>
-    <string name="server_status_hint">Actívalo para recibir notificaciones desde dispositivos Cliente emparejados</string>
+    <string name="server_status_hint">Actívalo para recibir notificaciones desde dispositivos Cliente Cuaima emparejados</string>
     <string name="server_listening_port_only">Escuchando en el puerto %1$d</string>
     <string name="server_auto_start_label">Iniciar servidor automáticamente al encender</string>
     <string name="server_network_section">Red y estado</string>
@@ -737,8 +737,9 @@
     <string name="server_port_hint">Puerto de escucha (1024–65535)</string>
     <string name="server_invalid_port">Introduce un puerto válido entre 1024 y 65535</string>
     <string name="server_config_saved">Configuración de red del servidor guardada</string>
-    <string name="server_pairing_section">Código de emparejamiento (E2E AES-256-GCM)</string>
-    <string name="server_pairing_desc">Copia este código y pégalo en la app NotiVault Cliente para emparejar de forma segura por LAN y Tailnet.</string>
+    <string name="server_pairing_section">Emparejamiento por QR (E2E AES-256-GCM)</string>
+    <string name="server_pairing_desc">Escanea este código QR desde la app Cliente Cuaima para emparejar de forma segura por LAN y Tailnet.</string>
+    <string name="server_pairing_qr_desc">Código QR de emparejamiento del Servidor Cuaima</string>
     <string name="server_copy_pairing_code">Copiar código</string>
     <string name="server_rotate_key">Rotar clave</string>
     <string name="server_rotate_key_title">¿Rotar la clave de emparejamiento?</string>

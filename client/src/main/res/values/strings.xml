@@ -1,14 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="client_app_name">NotiVault Client</string>
-    <string name="client_listener_label">NotiVault Client Relay</string>
-    <string name="client_toast_service_label">NotiVault Client Toast Relay</string>
-    <string name="client_toast_service_desc">Forwards on-screen toast messages to your paired NotiVault Server over LAN or Tailnet.</string>
+    <string name="client_app_name">Cuaima</string>
+    <string name="client_listener_label">Cuaima Notification Relay</string>
+    <string name="client_toast_service_label">Cuaima Toast Relay</string>
+    <string name="client_toast_service_desc">Forwards on-screen toast messages to your paired Cuaima Server over LAN or Tailnet.</string>
 
+    <!-- Bottom Nav Tabs -->
+    <string name="client_tab_status">Status</string>
+    <string name="client_tab_pair">Pair</string>
+    <string name="client_tab_settings">Settings</string>
+
+    <!-- Toolbar Pills -->
+    <string name="client_pill_lan">LAN</string>
+    <string name="client_pill_tailnet">Tailnet</string>
+    <string name="client_pill_offline">Offline</string>
+    <string name="client_pill_unpaired">Unpaired</string>
+
+    <!-- Status Page -->
     <string name="client_section_status">Connection &amp; Queue</string>
-    <string name="client_route_lan">Route: LAN (Wi-Fi preferred)</string>
-    <string name="client_route_tailnet">Route: Tailnet (Tailscale fallback)</string>
-    <string name="client_route_offline">Route: Offline / Waiting</string>
+    <string name="client_route_lan">LAN (Wi-Fi preferred)</string>
+    <string name="client_route_tailnet">Tailnet (Tailscale fallback)</string>
+    <string name="client_route_offline">Offline / Waiting for Server</string>
     <string name="client_route_unpaired">Not paired with a server yet</string>
     <string name="client_queue_format">Pending queue: %1$d · Sent total: %2$d</string>
     <string name="client_lan_discovered_format">mDNS LAN server: %1$s</string>
@@ -21,29 +33,45 @@
     <string name="client_btn_sync_catalog">Sync App Catalog</string>
 
     <string name="client_section_permissions">Capture Permissions</string>
-    <string name="client_perm_notif_granted">Notification Access: Granted</string>
-    <string name="client_perm_notif_missing">Notification Access: Required</string>
-    <string name="client_perm_toast_granted">Toast Accessibility: Granted</string>
-    <string name="client_perm_toast_missing">Toast Accessibility: Optional (Off)</string>
-    <string name="client_btn_open_settings">Open Settings</string>
+    <string name="client_perm_notif_granted">Notification Access · Active</string>
+    <string name="client_perm_notif_missing">Notification Access · Required</string>
+    <string name="client_perm_toast_granted">Toast Accessibility · Active</string>
+    <string name="client_perm_toast_missing">Toast Accessibility · Optional</string>
+    <string name="client_btn_open_settings">Configure</string>
 
-    <string name="client_section_capture">Relay Options</string>
-    <string name="client_switch_capture">Forward notifications to Server</string>
-    <string name="client_switch_toasts">Forward Toast messages</string>
-    <string name="client_switch_media">Include image attachments</string>
-    <string name="client_switch_media_wifi_only">Send images only over Wi-Fi / LAN (save mobile data)</string>
-
-    <string name="client_section_pairing">Server Pairing (LAN + Tailnet)</string>
-    <string name="client_pairing_code_hint">Paste NV1:… pairing code from Server</string>
-    <string name="client_btn_apply_pairing">Apply Pairing Code</string>
+    <!-- QR Pairing Page -->
+    <string name="client_qr_card_title">Scan Server QR Code</string>
+    <string name="client_qr_card_desc">Open Settings → Server &amp; Pairing on your Cuaima Server device and scan its QR code to pair securely with E2E AES-256-GCM encryption.</string>
+    <string name="client_btn_scan_qr">Scan QR Code</string>
+    <string name="client_qr_scan_prompt">Point the camera at the Cuaima Server QR code</string>
+    <string name="client_paired_server_format">Paired server: %1$s</string>
+    <string name="client_section_manual_pairing">Manual / Advanced Endpoints</string>
+    <string name="client_pairing_code_hint">Or paste NV1:… code manually</string>
+    <string name="client_btn_apply_pairing">Apply Code</string>
     <string name="client_tailnet_host_hint">Tailnet IP or MagicDNS (fallback)</string>
     <string name="client_lan_host_hint">Optional manual LAN IP (mDNS is automatic)</string>
     <string name="client_port_hint">Server Port</string>
     <string name="client_device_name_hint">This client device name</string>
     <string name="client_btn_save_config">Save Settings</string>
 
+    <!-- Settings & Theme Page -->
+    <string name="client_section_capture">Relay Options</string>
+    <string name="client_switch_capture">Forward notifications to Server</string>
+    <string name="client_switch_toasts">Forward Toast messages</string>
+    <string name="client_switch_media">Include image attachments</string>
+    <string name="client_switch_media_wifi_only">Send images only over Wi-Fi / LAN (save mobile data)</string>
+
+    <string name="client_section_appearance">Appearance (Glass UI)</string>
+    <string name="client_switch_pitch_black">Pitch Black (AMOLED)</string>
+    <string name="client_theme_grey">Grey</string>
+    <string name="client_theme_purple">Purple</string>
+    <string name="client_theme_blue">Blue</string>
+    <string name="client_theme_green">Green</string>
+    <string name="client_theme_orange">Orange</string>
+
+    <!-- Toasts -->
     <string name="client_toast_paired">Paired with %1$s</string>
-    <string name="client_toast_invalid_code">Invalid pairing code: %1$s</string>
+    <string name="client_toast_invalid_code">Invalid QR / pairing code: %1$s</string>
     <string name="client_toast_saved">Client settings saved</string>
     <string name="client_toast_test_ok">Connected to %1$s via %2$s</string>
     <string name="client_toast_test_fail">Connection failed: %1$s</string>

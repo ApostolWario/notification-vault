@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-<string name="app_name">Notification Vault</string>
+<string name="app_name">Cuaima</string>
 <string name="service_label">Notification Vault Layanan Pendengar Notifikasi</string>
 <string name="nav_history">Log</string>
 <string name="nav_apps">Aplikasi</string>
