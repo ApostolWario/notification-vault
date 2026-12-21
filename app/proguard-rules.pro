@@ -36,3 +36,5 @@
 # App Widgets, Services, Receivers & Activities
 -keep class com.zygisk_enc.notivault.widget.** { *; }
 -keep class com.zygisk_enc.notivault.service.** { *; }
+-keep class com.zygisk_enc.notivault.server.** { *; }
+-keep class com.zygisk_enc.notivault.shared.** { *; }

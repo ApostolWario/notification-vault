@@ -18,8 +18,37 @@ android {
         ]
     }
 
+    def keystoreProps = new Properties()
+    def keystorePropsFile = rootProject.file('keystore.properties')
+    if (keystorePropsFile.exists()) {
+        keystorePropsFile.withInputStream { keystoreProps.load(it) }
+    }
+    def releaseStorePath = System.getenv('NV_KEYSTORE_PATH') ?: keystoreProps.getProperty('storeFile')
+    def releaseStorePassword = System.getenv('NV_KEYSTORE_PASSWORD') ?: keystoreProps.getProperty('storePassword')
+    def releaseKeyAlias = System.getenv('NV_KEY_ALIAS') ?: keystoreProps.getProperty('keyAlias')
+    def releaseKeyPassword = System.getenv('NV_KEY_PASSWORD') ?: keystoreProps.getProperty('keyPassword')
+    def releaseStoreFile = releaseStorePath ? rootProject.file(releaseStorePath) : null
+    def hasReleaseSigning = releaseStoreFile != null && releaseStoreFile.exists() && releaseStorePassword && releaseKeyAlias && releaseKeyPassword
+
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile releaseStoreFile
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

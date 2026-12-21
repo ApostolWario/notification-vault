@@ -44,3 +44,5 @@ Thumbs.db
 *.aab
 *.keystore
 *.jks
+*.p12
+keystore.properties

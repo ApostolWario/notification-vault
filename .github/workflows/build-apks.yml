@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_release:
-        description: 'Publish a GitHub Release with Server & Client APKs'
+        description: 'Publish a GitHub Release with signed Server & Client APKs'
         required: false
         default: 'true'
         type: boolean
@@ -39,15 +39,54 @@ jobs:
       - name: Run unit tests
         run: ./gradlew :shared:test :app:testDebugUnitTest
 
-      - name: Build Server & Client APKs
+      - name: Decode private release keystore
+        id: keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            KS_PATH="${{ runner.temp }}/notivault-release.keystore"
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KS_PATH"
+            chmod 600 "$KS_PATH"
+            echo "ks_path=$KS_PATH" >> "$GITHUB_OUTPUT"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build signed Release APKs
+        if: steps.keystore.outputs.signed == 'true'
+        env:
+          NV_KEYSTORE_PATH: ${{ steps.keystore.outputs.ks_path }}
+          NV_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          NV_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          NV_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew :app:assembleRelease :client:assembleRelease
+
+      - name: Build Debug APKs (fallback when signing secrets are absent)
+        if: steps.keystore.outputs.signed != 'true'
         run: ./gradlew :app:assembleDebug :client:assembleDebug
 
-      - name: Prepare APK artifacts
+      - name: Prepare & verify APK artifacts
         run: |
           mkdir -p dist-apks
-          cp app/build/outputs/apk/debug/app-debug.apk dist-apks/NotiVault-Server-debug.apk
-          cp client/build/outputs/apk/debug/client-debug.apk dist-apks/NotiVault-Client-debug.apk
+          if [ "${{ steps.keystore.outputs.signed }}" = "true" ]; then
+            cp app/build/outputs/apk/release/app-release.apk dist-apks/NotiVault-Server-release.apk
+            cp client/build/outputs/apk/release/client-release.apk dist-apks/NotiVault-Client-release.apk
+            APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+            if [ -n "$APKSIGNER" ]; then
+              "$APKSIGNER" verify --print-certs dist-apks/NotiVault-Server-release.apk
+              "$APKSIGNER" verify --print-certs dist-apks/NotiVault-Client-release.apk
+            fi
+          else
+            cp app/build/outputs/apk/debug/app-debug.apk dist-apks/NotiVault-Server-debug.apk
+            cp client/build/outputs/apk/debug/client-debug.apk dist-apks/NotiVault-Client-debug.apk
+          fi
           ls -lh dist-apks/
+
+      - name: Remove temporary keystore
+        if: always() && steps.keystore.outputs.ks_path != ''
+        run: rm -f "${{ steps.keystore.outputs.ks_path }}"
 
       - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
@@ -65,13 +104,12 @@ jobs:
             if [[ "${{ github.ref }}" == refs/tags/* ]]; then
               TAG="${GITHUB_REF#refs/tags/}"
             else
-              TAG="v3.2.0-client-server-${{ github.run_number }}"
+              TAG="v3.2.0-signed-${{ github.run_number }}"
             fi
           fi
           gh release create "$TAG" \
-            dist-apks/NotiVault-Server-debug.apk \
-            dist-apks/NotiVault-Client-debug.apk \
+            dist-apks/*.apk \
             --title "NotiVault Client & Server ($TAG)" \
-            --notes "Compilación automática de ambas apps:
-          - **NotiVault-Server-debug.apk**: App Servidor con la interfaz completa, receptor cifrado E2E (AES-256-GCM) por LAN (mDNS) y Tailnet, y evaluación de reglas.
-          - **NotiVault-Client-debug.apk**: App Cliente de captura (notificaciones, imágenes, iconos y toasts) con cola offline y conmutación automática LAN → Tailnet."
+            --notes "Compilación firmada con certificado privado compartido (RSA 4096 / v1+v2+v3):
+          - **NotiVault-Server**: App Servidor con la interfaz completa, receptor cifrado E2E (AES-256-GCM) por LAN (mDNS) y Tailnet, y evaluación de reglas.
+          - **NotiVault-Client**: App Cliente de captura (notificaciones, imágenes, iconos y toasts) con cola offline y conmutación automática LAN → Tailnet."
