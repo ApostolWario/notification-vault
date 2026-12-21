@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Payloads are end-to-end encrypted with AES-256-GCM at the application layer. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

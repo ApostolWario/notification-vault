@@ -5,9 +5,9 @@
     <PreferenceCategory>
 
         <Preference
-            app:key="notification_access"
-            app:title="@string/pref_notification_access_title"
-            app:summary="@string/pref_notification_access_summary"
+            app:key="server_sync_settings"
+            app:title="@string/server_settings_title"
+            app:summary="@string/server_settings_summary"
             app:iconSpaceReserved="false" />
 
         <Preference

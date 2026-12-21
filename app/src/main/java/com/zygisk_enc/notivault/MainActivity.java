@@ -904,17 +904,17 @@ public class MainActivity extends BaseActivity {
     }
 
     private void checkPermissionsSequence() {
-        if (!isNotificationServiceEnabled()) {
-            showNotificationPermissionDialog();
-        } else if (!isAccessibilityServiceEnabled()) {
-            boolean prompted = PreferenceManager.getDefaultSharedPreferences(this)
-                    .getBoolean("accessibility_prompted", false);
-            if (!prompted) {
-                showAccessibilityPermissionDialog();
-            } else if (binding != null) {
-                binding.getRoot().post(this::maybeShowVersionCoffeeDialog);
-            }
-        } else if (binding != null) {
+        // Server app receives events from the remote Client app over LAN/Tailnet,
+        // so it does not require local NotificationListener or Accessibility access.
+        com.zygisk_enc.notivault.server.ServerConfigManager serverConfig =
+                new com.zygisk_enc.notivault.server.ServerConfigManager(this);
+        if (serverConfig.isServerEnabled()
+                && !com.zygisk_enc.notivault.server.VaultServerService.isRunning()) {
+            try {
+                com.zygisk_enc.notivault.server.VaultServerService.startServer(this);
+            } catch (Exception ignored) {}
+        }
+        if (binding != null) {
             binding.getRoot().post(this::maybeShowVersionCoffeeDialog);
         }
     }

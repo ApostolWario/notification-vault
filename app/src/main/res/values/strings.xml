@@ -765,4 +765,33 @@
     <string name="stats_app_action_dup_off">Stack Repeats: OFF (Tap to turn on)</string>
     <string name="delete_toasts_for_date_message">Are you sure you want to delete all toast logs recorded on %1$s?</string>
     <string name="delete_toasts_for_multiple_dates_message">Are you sure you want to delete all toast logs recorded on these %1$d selected dates (%2$s)?</string>
+
+    <!-- Server & Pairing -->
+    <string name="server_settings_title">Server &amp; Pairing</string>
+    <string name="server_settings_summary">Manage LAN/Tailnet receiver and client pairing code</string>
+    <string name="server_notif_channel_name">Vault Server Status</string>
+    <string name="server_notif_channel_desc">Keeps the encrypted LAN/Tailnet notification receiver active</string>
+    <string name="server_notif_title">NotiVault Server Active</string>
+    <string name="server_status_running">Server Running</string>
+    <string name="server_status_stopped">Server Stopped</string>
+    <string name="server_status_hint">Enable to accept notifications from paired Client devices</string>
+    <string name="server_listening_port_only">Listening on port %1$d</string>
+    <string name="server_auto_start_label">Auto-start server on device boot</string>
+    <string name="server_network_section">Network &amp; Telemetry</string>
+    <string name="server_lan_ip_format">LAN (Wi-Fi): %1$s</string>
+    <string name="server_tailnet_ip_format">Tailnet (Tailscale): %1$s</string>
+    <string name="server_not_detected">Not detected</string>
+    <string name="server_last_sync_format">Received %1$d events · Last: %2$s via %3$s (%4$s)</string>
+    <string name="server_no_events_yet">No remote events received yet</string>
+    <string name="server_tailnet_override_hint">Tailnet MagicDNS or IP override (optional)</string>
+    <string name="server_port_hint">Listen Port (1024–65535)</string>
+    <string name="server_invalid_port">Enter a valid port between 1024 and 65535</string>
+    <string name="server_config_saved">Server network settings saved</string>
+    <string name="server_pairing_section">Client Pairing Code (E2E AES-256-GCM)</string>
+    <string name="server_pairing_desc">Copy this code and paste it in the NotiVault Client app to pair securely over LAN and Tailnet.</string>
+    <string name="server_copy_pairing_code">Copy Pairing Code</string>
+    <string name="server_rotate_key">Rotate Key</string>
+    <string name="server_rotate_key_title">Rotate Pairing Key?</string>
+    <string name="server_rotate_key_message">Existing Client devices will stop syncing until you paste the new pairing code into them.</string>
+    <string name="server_key_rotated">New pairing key generated</string>
 </resources>

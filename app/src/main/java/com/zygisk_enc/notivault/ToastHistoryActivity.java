@@ -85,7 +85,7 @@ public class ToastHistoryActivity extends BaseActivity {
                 BaseActivity.openExternalUrl(this, BaseActivity.SOURCE_REPO_URL));
 
         binding.btnToolbarAccessibilityAlert.setOnClickListener(v -> {
-            com.zygisk_enc.notivault.util.PreferenceUtil.openAccessibilitySettings(this);
+            startActivity(new Intent(this, com.zygisk_enc.notivault.server.ServerSettingsActivity.class));
         });
 
         setupRecyclerView();
@@ -95,12 +95,7 @@ public class ToastHistoryActivity extends BaseActivity {
         setupClearAll();
 
         binding.btnGrantAccessibility.setOnClickListener(v -> {
-            try {
-                Intent intent = new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS);
-                startActivity(intent);
-            } catch (Exception e) {
-                Toast.makeText(this, R.string.toast_open_accessibility_failed, Toast.LENGTH_SHORT).show();
-            }
+            startActivity(new Intent(this, com.zygisk_enc.notivault.server.ServerSettingsActivity.class));
         });
 
         viewModel.getToasts().observe(this, toasts -> updateUI());
@@ -529,24 +524,7 @@ public class ToastHistoryActivity extends BaseActivity {
     }
 
     private boolean isAccessibilityServiceEnabled() {
-        String expectedPackage = getPackageName();
-        String expectedClass = com.zygisk_enc.notivault.service.ToastRecorderService.class.getName();
-        
-        String enabledServicesSetting = android.provider.Settings.Secure.getString(
-                getContentResolver(), android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-        if (enabledServicesSetting == null) return false;
-        
-        android.text.TextUtils.SimpleStringSplitter colonSplitter = new android.text.TextUtils.SimpleStringSplitter(':');
-        colonSplitter.setString(enabledServicesSetting);
-        while (colonSplitter.hasNext()) {
-            String componentNameString = colonSplitter.next();
-            android.content.ComponentName cn = android.content.ComponentName.unflattenFromString(componentNameString);
-            if (cn != null && cn.getPackageName().equals(expectedPackage) 
-                    && cn.getClassName().equals(expectedClass)) {
-                return true;
-            }
-        }
-        return false;
+        return com.zygisk_enc.notivault.server.VaultServerService.isRunning();
     }
 
     @Override

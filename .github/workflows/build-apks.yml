@@ -1,0 +1,77 @@
+name: Build & Publish APKs
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Publish a GitHub Release with Server & Client APKs'
+        required: false
+        default: 'true'
+        type: boolean
+      release_tag:
+        description: 'Release tag (auto-generated if empty)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit tests
+        run: ./gradlew :shared:test :app:testDebugUnitTest
+
+      - name: Build Server & Client APKs
+        run: ./gradlew :app:assembleDebug :client:assembleDebug
+
+      - name: Prepare APK artifacts
+        run: |
+          mkdir -p dist-apks
+          cp app/build/outputs/apk/debug/app-debug.apk dist-apks/NotiVault-Server-debug.apk
+          cp client/build/outputs/apk/debug/client-debug.apk dist-apks/NotiVault-Client-debug.apk
+          ls -lh dist-apks/
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: notivault-client-server-apks
+          path: dist-apks/*.apk
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ inputs.release_tag }}"
+          if [ -z "$TAG" ]; then
+            if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+              TAG="${GITHUB_REF#refs/tags/}"
+            else
+              TAG="v3.2.0-client-server-${{ github.run_number }}"
+            fi
+          fi
+          gh release create "$TAG" \
+            dist-apks/NotiVault-Server-debug.apk \
+            dist-apks/NotiVault-Client-debug.apk \
+            --title "NotiVault Client & Server ($TAG)" \
+            --notes "Compilación automática de ambas apps:
+          - **NotiVault-Server-debug.apk**: App Servidor con la interfaz completa, receptor cifrado E2E (AES-256-GCM) por LAN (mDNS) y Tailnet, y evaluación de reglas.
+          - **NotiVault-Client-debug.apk**: App Cliente de captura (notificaciones, imágenes, iconos y toasts) con cola offline y conmutación automática LAN → Tailnet."

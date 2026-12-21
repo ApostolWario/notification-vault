@@ -588,6 +588,59 @@ public class AppIconLoader {
         return bitmap;
     }
 
+    /**
+     * Checks whether the server already has a persisted icon matching {@code expectedStamp}.
+     */
+    public boolean hasCachedIcon(@Nullable String packageName, int userId, @Nullable String expectedStamp) {
+        if (packageName == null || packageName.isEmpty()) return false;
+        String cacheKey = makeCacheKey(packageName, userId);
+        File iconFile = getIconFile(cacheKey);
+        if (!iconFile.exists() || iconFile.length() <= 0) {
+            return false;
+        }
+        if (expectedStamp == null || expectedStamp.isEmpty()) {
+            return true;
+        }
+        String savedStamp = stampPrefs.getString(cacheKey, null);
+        return ("remote:" + expectedStamp).equals(savedStamp) || expectedStamp.equals(savedStamp);
+    }
+
+    /**
+     * Persists an icon received from a remote client device directly into the persistent
+     * {@code app_icons} cache so notifications from apps not installed on the server still
+     * render their original icon.
+     */
+    public boolean saveRemoteIcon(@Nullable String packageName, int userId, @Nullable String iconStamp, @Nullable byte[] imageBytes) {
+        if (packageName == null || packageName.isEmpty() || imageBytes == null || imageBytes.length == 0) {
+            return false;
+        }
+        try {
+            Bitmap decoded = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.length);
+            if (decoded == null) {
+                return false;
+            }
+            Bitmap scaled = decoded;
+            if (decoded.getWidth() != iconSizePx || decoded.getHeight() != iconSizePx) {
+                scaled = Bitmap.createScaledBitmap(decoded, iconSizePx, iconSizePx, true);
+                if (scaled != decoded) {
+                    decoded.recycle();
+                }
+            }
+            String cacheKey = makeCacheKey(packageName, userId);
+            File iconFile = getIconFile(cacheKey);
+            saveIconToDisk(iconFile, scaled);
+            String stampToSave = (iconStamp != null && !iconStamp.isEmpty())
+                    ? ("remote:" + iconStamp)
+                    : ("remote:" + System.currentTimeMillis());
+            stampPrefs.edit().putString(cacheKey, stampToSave).apply();
+            verifiedFreshKeys.add(cacheKey);
+            iconCache.put(cacheKey, scaled);
+            return true;
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
     /** Trims RAM icon cache gently without evicting everything or touching disk icons. */
     public void trimMemoryCache() {
         iconCache.trimToSize(Math.max(1, maxCacheSizeKb / 2));

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="client_app_name">NotiVault Cliente</string>
+    <string name="client_listener_label">NotiVault Cliente (Reenvío)</string>
+    <string name="client_toast_service_label">NotiVault Cliente (Toasts)</string>
+    <string name="client_toast_service_desc">Reenvía los avisos toast al Servidor NotiVault emparejado por LAN o Tailnet.</string>
+
+    <string name="client_section_status">Conexión y cola</string>
+    <string name="client_route_lan">Ruta activa: LAN (Wi-Fi preferido)</string>
+    <string name="client_route_tailnet">Ruta activa: Tailnet (respaldo Tailscale)</string>
+    <string name="client_route_offline">Ruta activa: Sin conexión / En espera</string>
+    <string name="client_route_unpaired">Aún no emparejado con un servidor</string>
+    <string name="client_queue_format">Pendientes en cola: %1$d · Enviados: %2$d</string>
+    <string name="client_lan_discovered_format">Servidor LAN (mDNS): %1$s</string>
+    <string name="client_lan_not_discovered">Servidor LAN (mDNS): Buscando en Wi-Fi…</string>
+    <string name="client_last_sync_format">Último envío: %1$s</string>
+    <string name="client_last_sync_never">Último envío: Nunca</string>
+    <string name="client_last_error_format">Último error: %1$s</string>
+    <string name="client_btn_test">Probar conexión</string>
+    <string name="client_btn_sync_now">Vaciar cola</string>
+    <string name="client_btn_sync_catalog">Sincronizar apps</string>
+
+    <string name="client_section_permissions">Permisos de captura</string>
+    <string name="client_perm_notif_granted">Acceso a notificaciones: Concedido</string>
+    <string name="client_perm_notif_missing">Acceso a notificaciones: Requerido</string>
+    <string name="client_perm_toast_granted">Accesibilidad (Toasts): Concedida</string>
+    <string name="client_perm_toast_missing">Accesibilidad (Toasts): Opcional (Desactivada)</string>
+    <string name="client_btn_open_settings">Abrir ajustes</string>
+
+    <string name="client_section_capture">Opciones de reenvío</string>
+    <string name="client_switch_capture">Enviar notificaciones al Servidor</string>
+    <string name="client_switch_toasts">Enviar avisos Toast</string>
+    <string name="client_switch_media">Incluir imágenes adjuntas</string>
+    <string name="client_switch_media_wifi_only">Enviar imágenes solo por Wi-Fi / LAN (ahorrar datos)</string>
+
+    <string name="client_section_pairing">Emparejamiento (LAN + Tailnet)</string>
+    <string name="client_pairing_code_hint">Pega el código NV1:… generado en el Servidor</string>
+    <string name="client_btn_apply_pairing">Aplicar código de emparejamiento</string>
+    <string name="client_tailnet_host_hint">IP o MagicDNS de Tailnet (respaldo)</string>
+    <string name="client_lan_host_hint">IP LAN manual opcional (mDNS es automático)</string>
+    <string name="client_port_hint">Puerto del servidor</string>
+    <string name="client_device_name_hint">Nombre de este dispositivo cliente</string>
+    <string name="client_btn_save_config">Guardar configuración</string>
+
+    <string name="client_toast_paired">Emparejado con %1$s</string>
+    <string name="client_toast_invalid_code">Código inválido: %1$s</string>
+    <string name="client_toast_saved">Configuración del cliente guardada</string>
+    <string name="client_toast_test_ok">Conectado a %1$s vía %2$s</string>
+    <string name="client_toast_test_fail">Error de conexión: %1$s</string>
+    <string name="client_toast_sync_triggered">Sincronizando cola…</string>
+    <string name="client_toast_catalog_ok">Catálogo sincronizado (%1$d apps vía %2$s)</string>
+    <string name="client_toast_catalog_fail">Error al sincronizar catálogo: %1$s</string>
+</resources>

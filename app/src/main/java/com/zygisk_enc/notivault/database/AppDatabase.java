@@ -5,7 +5,7 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
-@Database(entities = {NotificationEntity.class, AppRuleEntity.class, ToastEntity.class, NotificationFtsEntity.class}, version = 14, exportSchema = false)
+@Database(entities = {NotificationEntity.class, AppRuleEntity.class, ToastEntity.class, NotificationFtsEntity.class}, version = 15, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
     static {
@@ -145,6 +145,21 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
 
+    public static final androidx.room.migration.Migration MIGRATION_14_15 = new androidx.room.migration.Migration(14, 15) {
+        @Override
+        public void migrate(@androidx.annotation.NonNull androidx.sqlite.db.SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE `notifications` ADD COLUMN `remoteEventId` TEXT DEFAULT NULL");
+            database.execSQL("ALTER TABLE `notifications` ADD COLUMN `sourceDeviceId` TEXT DEFAULT NULL");
+            database.execSQL("ALTER TABLE `notifications` ADD COLUMN `sourceDeviceName` TEXT DEFAULT NULL");
+            database.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_notifications_remoteEventId` ON `notifications` (`remoteEventId`)");
+
+            database.execSQL("ALTER TABLE `toasts` ADD COLUMN `remoteEventId` TEXT DEFAULT NULL");
+            database.execSQL("ALTER TABLE `toasts` ADD COLUMN `sourceDeviceId` TEXT DEFAULT NULL");
+            database.execSQL("ALTER TABLE `toasts` ADD COLUMN `sourceDeviceName` TEXT DEFAULT NULL");
+            database.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_toasts_remoteEventId` ON `toasts` (`remoteEventId`)");
+        }
+    };
+
     public static void addAllMigrations(@androidx.annotation.NonNull RoomDatabase.Builder<AppDatabase> builder) {
         builder.addMigrations(
                 MIGRATION_1_8,
@@ -154,7 +169,8 @@ public abstract class AppDatabase extends RoomDatabase {
                 MIGRATION_10_11,
                 MIGRATION_11_12,
                 MIGRATION_12_13,
-                MIGRATION_13_14
+                MIGRATION_13_14,
+                MIGRATION_14_15
         );
     }
 

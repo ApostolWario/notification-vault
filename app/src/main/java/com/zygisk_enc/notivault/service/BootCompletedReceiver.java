@@ -16,6 +16,13 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         if (Intent.ACTION_BOOT_COMPLETED.equals(action)
                 || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
             QuickAccessNotificationHelper.sync(context);
+            com.zygisk_enc.notivault.server.ServerConfigManager serverConfig =
+                    new com.zygisk_enc.notivault.server.ServerConfigManager(context);
+            if (serverConfig.isServerEnabled() && serverConfig.isAutoStartEnabled()) {
+                try {
+                    com.zygisk_enc.notivault.server.VaultServerService.startServer(context);
+                } catch (Exception ignored) {}
+            }
         }
     }
 }

@@ -192,14 +192,15 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Shared
             });
         }
 
-        // Notification Access preference (kept on main Settings)
-        Preference notifAccessPref = findPreference("notification_access");
-        if (notifAccessPref != null) {
-            notifAccessPref.setOnPreferenceClickListener(pref -> {
-                startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
+        // Server & Pairing screen preference
+        Preference serverSyncPref = findPreference("server_sync_settings");
+        if (serverSyncPref != null) {
+            serverSyncPref.setOnPreferenceClickListener(pref -> {
+                startActivity(new Intent(requireContext(), com.zygisk_enc.notivault.server.ServerSettingsActivity.class));
                 return true;
             });
         }
+        updateServerSyncSummary();
 
         // Capture sub-page hub
         Preference captureHubPref = findPreference("settings_capture_hub");
@@ -477,6 +478,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Shared
         SettingsSummaryHelper.updateCaptureHubSummary(this);
         SettingsSummaryHelper.updateRulesHubSummary(this);
         updateProfileSwitcherSummary();
+        updateServerSyncSummary();
     }
 
     @Override
@@ -542,6 +544,21 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Shared
                     requireContext(), enabled.get(i)));
         }
         pref.setSummary(sb.toString());
+    }
+
+    private void updateServerSyncSummary() {
+        if (getContext() == null) return;
+        Preference pref = findPreference("server_sync_settings");
+        if (pref == null) return;
+        com.zygisk_enc.notivault.server.ServerConfigManager cfg =
+                new com.zygisk_enc.notivault.server.ServerConfigManager(requireContext());
+        if (com.zygisk_enc.notivault.server.VaultServerService.isRunning()) {
+            int port = com.zygisk_enc.notivault.server.VaultServerService.getActivePort();
+            if (port <= 0) port = cfg.getPort();
+            pref.setSummary(getString(R.string.server_status_running) + " · :" + port);
+        } else {
+            pref.setSummary(getString(R.string.server_status_stopped));
+        }
     }
 
     @Override

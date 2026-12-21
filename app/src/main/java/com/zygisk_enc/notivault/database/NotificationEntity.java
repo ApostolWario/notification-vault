@@ -9,7 +9,8 @@ import androidx.room.PrimaryKey;
         @androidx.room.Index("packageName"),
         @androidx.room.Index("timestamp"),
         @androidx.room.Index("bundleId"),
-        @androidx.room.Index("userId")
+        @androidx.room.Index("userId"),
+        @androidx.room.Index(value = {"remoteEventId"}, unique = true)
     }
 )
 public class NotificationEntity {
@@ -28,6 +29,9 @@ public class NotificationEntity {
     public String bundleId;
     public int userId = 0;
     public String metadata = null;
+    public String remoteEventId = null;
+    public String sourceDeviceId = null;
+    public String sourceDeviceName = null;
 
     @androidx.room.Ignore
     public String decryptedTitle = null;

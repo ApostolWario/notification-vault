@@ -9,6 +9,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 
     <application
         android:name=".NotiVaultApp"
@@ -110,6 +114,12 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".server.ServerSettingsActivity"
+            android:exported="false"
+            android:label="@string/server_settings_title"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".AppRuleEditActivity"
             android:exported="false"
             android:label="Edit Capture Rule"
@@ -128,35 +138,14 @@
         </activity>
 
         <service
-            android:name=".service.NotiVaultService"
+            android:name=".server.VaultServerService"
             android:exported="false"
-            android:label="@string/service_label"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
-            <intent-filter>
-                <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.service.notification.default_filter_types"
-                android:value="conversations|alerting|silent|ongoing" />
-        </service>
+            android:foregroundServiceType="dataSync" />
 
         <service
             android:name=".service.BackupService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
-
-        <service
-            android:name=".service.ToastRecorderService"
-            android:label="NotiVault Toast Recorder"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service_config" />
-        </service>
 
         <service
             android:name=".service.NotiVaultTileService"

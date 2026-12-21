@@ -35,3 +35,12 @@ scratch/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Hefesto: lo que no debe subir a GitHub
+*.log
+*.tmp
+.agent/
+.papelera/
+*.aab
+*.keystore
+*.jks

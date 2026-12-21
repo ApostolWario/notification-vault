@@ -69,6 +69,9 @@ public interface ToastDao {
     @Query("SELECT * FROM toasts WHERE packageName = :packageName ORDER BY timestamp DESC, id DESC LIMIT 1")
     ToastEntity getLastToastForPackageSync(String packageName);
 
+    @Query("SELECT COUNT(*) FROM toasts WHERE remoteEventId = :remoteEventId")
+    int countByRemoteEventIdSync(String remoteEventId);
+
     @Query("SELECT * FROM toasts ORDER BY timestamp DESC LIMIT 1")
     ToastEntity getLatestToastSync();
 

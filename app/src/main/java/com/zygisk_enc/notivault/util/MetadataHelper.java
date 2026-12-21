@@ -123,6 +123,63 @@ public final class MetadataHelper {
                 .build();
     }
 
+    /**
+     * Reconstructs a {@link AppRuleDecision.RuleMetadata} snapshot from a serialized
+     * metadata JSON string received from a remote client device.
+     */
+    @NonNull
+    public static AppRuleDecision.RuleMetadata parseForRule(@Nullable String metadataJson, int userId) {
+        AppRuleDecision.RuleMetadata.Builder builder = AppRuleDecision.RuleMetadata.builder().userId(userId);
+        if (metadataJson == null || metadataJson.trim().isEmpty()) {
+            return builder.build();
+        }
+        try {
+            JSONObject obj = new JSONObject(metadataJson);
+            if (obj.has("channelId")) builder.channelId(obj.optString("channelId", null));
+            if (obj.has("category")) builder.category(obj.optString("category", null));
+            if (obj.has("priority")) builder.priority(obj.optString("priority", null));
+            if (obj.has("priorityRaw")) builder.priorityRaw(obj.optInt("priorityRaw"));
+            if (obj.has("visibility")) builder.visibility(obj.optString("visibility", null));
+            if (obj.has("isOngoing")) builder.isOngoing(obj.optBoolean("isOngoing"));
+            if (obj.has("isClearable")) builder.isClearable(obj.optBoolean("isClearable"));
+            if (obj.has("tag")) builder.tag(obj.optString("tag", null));
+            if (obj.has("shortcutId")) builder.shortcutId(obj.optString("shortcutId", null));
+            if (obj.has("groupKey")) builder.groupKey(obj.optString("groupKey", null));
+            if (obj.has("key")) builder.key(obj.optString("key", null));
+            if (obj.has("notificationId")) builder.notificationId(obj.optInt("notificationId"));
+            if (obj.has("actionsCount")) builder.actionsCount(obj.optInt("actionsCount"));
+
+            JSONArray flagsArr = obj.optJSONArray("flags");
+            if (flagsArr != null) {
+                List<String> flags = new ArrayList<>(flagsArr.length());
+                boolean isGroupSummary = false;
+                for (int i = 0; i < flagsArr.length(); i++) {
+                    String f = flagsArr.optString(i, "");
+                    if (!f.isEmpty()) {
+                        flags.add(f);
+                        if ("FLAG_GROUP_SUMMARY".equals(f)) {
+                            isGroupSummary = true;
+                        }
+                    }
+                }
+                builder.flags(flags);
+                builder.isGroupSummary(isGroupSummary);
+            }
+
+            JSONArray actionsArr = obj.optJSONArray("actionTitles");
+            if (actionsArr != null) {
+                List<String> actions = new ArrayList<>(actionsArr.length());
+                for (int i = 0; i < actionsArr.length(); i++) {
+                    String a = actionsArr.optString(i, "");
+                    if (!a.isEmpty()) actions.add(a);
+                }
+                builder.actionTitles(actions);
+            }
+        } catch (Exception ignored) {
+        }
+        return builder.build();
+    }
+
     private static String parsePriority(int priority) {
         switch (priority) {
             case Notification.PRIORITY_MAX: return "Max (+2)";

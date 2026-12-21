@@ -715,4 +715,33 @@
     <string name="stats_app_action_dup_off">Apilar repetidas: APAGADO (Activar)</string>
     <string name="delete_toasts_for_date_message">¿Seguro que quieres eliminar todos los registros de Toast guardados el %1$s?</string>
     <string name="delete_toasts_for_multiple_dates_message">¿Seguro que quieres eliminar todos los registros de Toast guardados en estas %1$d fechas (%2$s)?</string>
+
+    <!-- Servidor y Emparejamiento -->
+    <string name="server_settings_title">Servidor y emparejamiento</string>
+    <string name="server_settings_summary">Configura el receptor LAN/Tailnet y el código de emparejamiento</string>
+    <string name="server_notif_channel_name">Estado del servidor Vault</string>
+    <string name="server_notif_channel_desc">Mantiene activo el receptor cifrado de notificaciones por LAN y Tailnet</string>
+    <string name="server_notif_title">Servidor NotiVault activo</string>
+    <string name="server_status_running">Servidor activo</string>
+    <string name="server_status_stopped">Servidor detenido</string>
+    <string name="server_status_hint">Actívalo para recibir notificaciones desde dispositivos Cliente emparejados</string>
+    <string name="server_listening_port_only">Escuchando en el puerto %1$d</string>
+    <string name="server_auto_start_label">Iniciar servidor automáticamente al encender</string>
+    <string name="server_network_section">Red y estado</string>
+    <string name="server_lan_ip_format">LAN (Wi-Fi): %1$s</string>
+    <string name="server_tailnet_ip_format">Tailnet (Tailscale): %1$s</string>
+    <string name="server_not_detected">No detectada</string>
+    <string name="server_last_sync_format">Recibidos %1$d eventos · Último: %2$s vía %3$s (%4$s)</string>
+    <string name="server_no_events_yet">Aún no se han recibido eventos remotos</string>
+    <string name="server_tailnet_override_hint">IP o MagicDNS de Tailnet personalizado (opcional)</string>
+    <string name="server_port_hint">Puerto de escucha (1024–65535)</string>
+    <string name="server_invalid_port">Introduce un puerto válido entre 1024 y 65535</string>
+    <string name="server_config_saved">Configuración de red del servidor guardada</string>
+    <string name="server_pairing_section">Código de emparejamiento (E2E AES-256-GCM)</string>
+    <string name="server_pairing_desc">Copia este código y pégalo en la app NotiVault Cliente para emparejar de forma segura por LAN y Tailnet.</string>
+    <string name="server_copy_pairing_code">Copiar código</string>
+    <string name="server_rotate_key">Rotar clave</string>
+    <string name="server_rotate_key_title">¿Rotar la clave de emparejamiento?</string>
+    <string name="server_rotate_key_message">Los clientes actuales dejarán de sincronizar hasta que pegues el nuevo código en ellos.</string>
+    <string name="server_key_rotated">Nueva clave de emparejamiento generada</string>
 </resources>

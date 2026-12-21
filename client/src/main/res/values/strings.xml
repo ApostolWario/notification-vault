@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="client_app_name">NotiVault Client</string>
+    <string name="client_listener_label">NotiVault Client Relay</string>
+    <string name="client_toast_service_label">NotiVault Client Toast Relay</string>
+    <string name="client_toast_service_desc">Forwards on-screen toast messages to your paired NotiVault Server over LAN or Tailnet.</string>
+
+    <string name="client_section_status">Connection &amp; Queue</string>
+    <string name="client_route_lan">Route: LAN (Wi-Fi preferred)</string>
+    <string name="client_route_tailnet">Route: Tailnet (Tailscale fallback)</string>
+    <string name="client_route_offline">Route: Offline / Waiting</string>
+    <string name="client_route_unpaired">Not paired with a server yet</string>
+    <string name="client_queue_format">Pending queue: %1$d · Sent total: %2$d</string>
+    <string name="client_lan_discovered_format">mDNS LAN server: %1$s</string>
+    <string name="client_lan_not_discovered">mDNS LAN server: Searching on Wi-Fi…</string>
+    <string name="client_last_sync_format">Last sync: %1$s</string>
+    <string name="client_last_sync_never">Last sync: Never</string>
+    <string name="client_last_error_format">Last error: %1$s</string>
+    <string name="client_btn_test">Test Connection</string>
+    <string name="client_btn_sync_now">Sync Queue</string>
+    <string name="client_btn_sync_catalog">Sync App Catalog</string>
+
+    <string name="client_section_permissions">Capture Permissions</string>
+    <string name="client_perm_notif_granted">Notification Access: Granted</string>
+    <string name="client_perm_notif_missing">Notification Access: Required</string>
+    <string name="client_perm_toast_granted">Toast Accessibility: Granted</string>
+    <string name="client_perm_toast_missing">Toast Accessibility: Optional (Off)</string>
+    <string name="client_btn_open_settings">Open Settings</string>
+
+    <string name="client_section_capture">Relay Options</string>
+    <string name="client_switch_capture">Forward notifications to Server</string>
+    <string name="client_switch_toasts">Forward Toast messages</string>
+    <string name="client_switch_media">Include image attachments</string>
+    <string name="client_switch_media_wifi_only">Send images only over Wi-Fi / LAN (save mobile data)</string>
+
+    <string name="client_section_pairing">Server Pairing (LAN + Tailnet)</string>
+    <string name="client_pairing_code_hint">Paste NV1:… pairing code from Server</string>
+    <string name="client_btn_apply_pairing">Apply Pairing Code</string>
+    <string name="client_tailnet_host_hint">Tailnet IP or MagicDNS (fallback)</string>
+    <string name="client_lan_host_hint">Optional manual LAN IP (mDNS is automatic)</string>
+    <string name="client_port_hint">Server Port</string>
+    <string name="client_device_name_hint">This client device name</string>
+    <string name="client_btn_save_config">Save Settings</string>
+
+    <string name="client_toast_paired">Paired with %1$s</string>
+    <string name="client_toast_invalid_code">Invalid pairing code: %1$s</string>
+    <string name="client_toast_saved">Client settings saved</string>
+    <string name="client_toast_test_ok">Connected to %1$s via %2$s</string>
+    <string name="client_toast_test_fail">Connection failed: %1$s</string>
+    <string name="client_toast_sync_triggered">Syncing queue…</string>
+    <string name="client_toast_catalog_ok">App catalog synced (%1$d apps via %2$s)</string>
+    <string name="client_toast_catalog_fail">Catalog sync failed: %1$s</string>
+</resources>

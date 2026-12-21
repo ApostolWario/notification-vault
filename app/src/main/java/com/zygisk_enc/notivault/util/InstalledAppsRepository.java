@@ -39,6 +39,7 @@ import org.json.JSONObject;
 public class InstalledAppsRepository {
 
     private static final String CATALOG_FILE_NAME = "installed_apps_cache.json";
+    private static final String REMOTE_CATALOG_FILE_NAME = "remote_apps_catalog.json";
     private static final int CATALOG_SCHEMA_VERSION = 1;
     private static final long VERIFY_COOLDOWN_MS = 15_000L;
 
@@ -98,6 +99,7 @@ public class InstalledAppsRepository {
     private final Context appContext;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final File catalogFile;
+    private final File remoteCatalogFile;
 
     private final Object refreshLock = new Object();
     private final List<Callback> pendingCallbacks = new ArrayList<>();
@@ -115,6 +117,82 @@ public class InstalledAppsRepository {
             baseDir = appContext.getFilesDir();
         }
         this.catalogFile = new File(baseDir, CATALOG_FILE_NAME);
+        this.remoteCatalogFile = new File(baseDir, REMOTE_CATALOG_FILE_NAME);
+    }
+
+    /**
+     * Persists a synced catalog of installed apps sent by the remote Client device and
+     * invalidates the in-memory snapshot so rule screens immediately list remote apps.
+     */
+    public void saveRemoteCatalog(@NonNull List<com.zygisk_enc.notivault.shared.VaultPayloads.CatalogAppItem> remoteApps) {
+        try {
+            File parent = remoteCatalogFile.getParentFile();
+            if (parent != null && !parent.exists() && !parent.mkdirs() && !parent.exists()) {
+                return;
+            }
+            JSONObject root = new JSONObject();
+            root.put("v", CATALOG_SCHEMA_VERSION);
+            JSONArray arr = new JSONArray();
+            for (com.zygisk_enc.notivault.shared.VaultPayloads.CatalogAppItem item : remoteApps) {
+                if (item == null || item.packageName.isEmpty()) continue;
+                JSONObject o = new JSONObject();
+                o.put("pkg", item.packageName);
+                o.put("name", item.appName);
+                o.put("sys", item.isSystem);
+                o.put("work", item.isWorkProfile);
+                o.put("uid", item.userId);
+                o.put("stamp", item.iconStamp);
+                arr.put(o);
+            }
+            root.put("apps", arr);
+
+            File tmp = new File(parent, REMOTE_CATALOG_FILE_NAME + ".tmp." + Thread.currentThread().getId());
+            try (FileOutputStream fos = new FileOutputStream(tmp)) {
+                fos.write(root.toString().getBytes(StandardCharsets.UTF_8));
+                fos.flush();
+            }
+            if (remoteCatalogFile.exists()) {
+                remoteCatalogFile.delete();
+            }
+            if (!tmp.renameTo(remoteCatalogFile)) {
+                tmp.delete();
+            }
+            invalidate();
+        } catch (Exception ignored) {}
+    }
+
+    @NonNull
+    private List<InstalledAppEntry> loadRemoteCatalogEntries() {
+        List<InstalledAppEntry> result = new ArrayList<>();
+        if (!remoteCatalogFile.exists()) return result;
+        try {
+            byte[] bytes;
+            try (FileInputStream fis = new FileInputStream(remoteCatalogFile);
+                 ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
+                byte[] buf = new byte[4096];
+                int read;
+                while ((read = fis.read(buf)) != -1) {
+                    bos.write(buf, 0, read);
+                }
+                bytes = bos.toByteArray();
+            }
+            JSONObject root = new JSONObject(new String(bytes, StandardCharsets.UTF_8));
+            JSONArray arr = root.optJSONArray("apps");
+            if (arr == null) return result;
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.optJSONObject(i);
+                if (o == null) continue;
+                String pkg = o.optString("pkg", "");
+                String name = o.optString("name", pkg);
+                String stamp = o.optString("stamp", "remote");
+                if (pkg.isEmpty()) continue;
+                boolean isSystem = o.optBoolean("sys", false);
+                boolean isWork = o.optBoolean("work", false);
+                int uid = o.optInt("uid", 0);
+                result.add(new InstalledAppEntry(pkg, name.isEmpty() ? pkg : name, isSystem, isWork, uid, stamp.isEmpty() ? "remote" : stamp));
+            }
+        } catch (Exception ignored) {}
+        return result;
     }
 
     public static InstalledAppsRepository getInstance(Context context) {
@@ -322,44 +400,88 @@ public class InstalledAppsRepository {
         List<InstalledAppEntry> systemList = new ArrayList<>();
         List<InstalledAppEntry> workList = new ArrayList<>();
         Map<String, String> stamps = new HashMap<>();
-        Set<String> seenPersonal = new HashSet<>();
+        Set<String> seenKeys = new HashSet<>();
 
-        List<PackageInfo> packages = pm.getInstalledPackages(0);
-        if (packages != null) {
-            for (PackageInfo pkgInfo : packages) {
-                if (pkgInfo == null || pkgInfo.applicationInfo == null) continue;
-                String pkg = pkgInfo.packageName;
-                if (pkg == null || pkg.equals(selfPkg) || !seenPersonal.add(pkg)) continue;
+        // 1. Prioritize apps synced from the remote Client device so Server rule screens
+        //    list all client applications even when not installed locally.
+        List<InstalledAppEntry> remoteEntries = loadRemoteCatalogEntries();
+        for (InstalledAppEntry remote : remoteEntries) {
+            String key = AppIconLoader.makeCacheKey(remote.packageName, remote.userId);
+            if (!seenKeys.add(key)) continue;
+            stamps.put(key, remote.iconStamp);
+            if (remote.isWorkProfile || remote.userId != 0) {
+                workList.add(remote);
+            } else if (remote.isSystem) {
+                systemList.add(remote);
+            } else {
+                userList.add(remote);
+            }
+        }
 
-                String stamp = iconLoader.buildPersonalStamp(pkgInfo);
-                stamps.put(pkg, stamp);
-
-                InstalledAppEntry reused = priorEntries.get(pkg);
-                if (reused != null && stamp.equals(reused.iconStamp)) {
-                    if (reused.isSystem) {
-                        systemList.add(reused);
+        // 2. Also include any apps already recorded in the Vault DB (covers apps before a catalog sync).
+        try {
+            List<com.zygisk_enc.notivault.database.AppSummary> dbApps =
+                    com.zygisk_enc.notivault.database.AppDatabase.getInstance(appContext)
+                            .notificationDao().getAppSummariesSync();
+            if (dbApps != null) {
+                for (com.zygisk_enc.notivault.database.AppSummary summary : dbApps) {
+                    if (summary == null || summary.packageName == null || summary.packageName.isEmpty()) continue;
+                    String key = AppIconLoader.makeCacheKey(summary.packageName, summary.userId);
+                    if (!seenKeys.add(key)) continue;
+                    String label = (summary.appName != null && !summary.appName.isEmpty())
+                            ? summary.appName : summary.packageName;
+                    boolean isWork = summary.userId != 0;
+                    InstalledAppEntry entry = new InstalledAppEntry(
+                            summary.packageName, label, false, isWork, summary.userId, "db");
+                    stamps.put(key, entry.iconStamp);
+                    if (isWork) {
+                        workList.add(entry);
                     } else {
-                        userList.add(reused);
+                        userList.add(entry);
                     }
-                    continue;
                 }
+            }
+        } catch (Exception ignored) {}
 
-                ApplicationInfo info = pkgInfo.applicationInfo;
-                boolean isSystem = (info.flags & ApplicationInfo.FLAG_SYSTEM) != 0
-                        || (info.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0;
-                String label;
-                try {
-                    CharSequence cs = info.loadLabel(pm);
-                    label = (cs != null && cs.length() > 0) ? cs.toString() : pkg;
-                } catch (Exception e) {
-                    label = pkg;
-                }
+        // 3. Fallback to locally installed apps when no remote catalog has been synced yet.
+        if (remoteEntries.isEmpty()) {
+            List<PackageInfo> packages = pm.getInstalledPackages(0);
+            if (packages != null) {
+                for (PackageInfo pkgInfo : packages) {
+                    if (pkgInfo == null || pkgInfo.applicationInfo == null) continue;
+                    String pkg = pkgInfo.packageName;
+                    if (pkg == null || pkg.equals(selfPkg) || !seenKeys.add(pkg)) continue;
 
-                InstalledAppEntry entry = new InstalledAppEntry(pkg, label, isSystem, false, 0, stamp);
-                if (isSystem) {
-                    systemList.add(entry);
-                } else {
-                    userList.add(entry);
+                    String stamp = iconLoader.buildPersonalStamp(pkgInfo);
+                    stamps.put(pkg, stamp);
+
+                    InstalledAppEntry reused = priorEntries.get(pkg);
+                    if (reused != null && stamp.equals(reused.iconStamp)) {
+                        if (reused.isSystem) {
+                            systemList.add(reused);
+                        } else {
+                            userList.add(reused);
+                        }
+                        continue;
+                    }
+
+                    ApplicationInfo info = pkgInfo.applicationInfo;
+                    boolean isSystem = (info.flags & ApplicationInfo.FLAG_SYSTEM) != 0
+                            || (info.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0;
+                    String label;
+                    try {
+                        CharSequence cs = info.loadLabel(pm);
+                        label = (cs != null && cs.length() > 0) ? cs.toString() : pkg;
+                    } catch (Exception e) {
+                        label = pkg;
+                    }
+
+                    InstalledAppEntry entry = new InstalledAppEntry(pkg, label, isSystem, false, 0, stamp);
+                    if (isSystem) {
+                        systemList.add(entry);
+                    } else {
+                        userList.add(entry);
+                    }
                 }
             }
         }
@@ -548,6 +670,9 @@ public class InstalledAppsRepository {
         try {
             if (catalogFile.exists()) {
                 catalogFile.delete();
+            }
+            if (remoteCatalogFile.exists()) {
+                remoteCatalogFile.delete();
             }
         } catch (Exception ignored) {}
     }

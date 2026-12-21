@@ -331,6 +331,9 @@ public interface NotificationDao {
     @Query("SELECT * FROM notifications WHERE id = :id LIMIT 1")
     NotificationEntity getNotificationByIdSync(long id);
 
+    @Query("SELECT COUNT(*) FROM notifications WHERE remoteEventId = :remoteEventId")
+    int countByRemoteEventIdSync(String remoteEventId);
+
     @Query("SELECT * FROM notifications WHERE timestamp < :timestamp AND isFavorite = 0")
     List<NotificationEntity> getNotificationsOlderThanSync(long timestamp);
 

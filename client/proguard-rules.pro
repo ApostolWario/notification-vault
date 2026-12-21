@@ -1,0 +1,2 @@
+-keep class com.zygisk_enc.notivault.client.outbox.** { *; }
+-keep class com.zygisk_enc.notivault.shared.** { *; }
